@@ -24,11 +24,13 @@ const PRESETS = {
 };
 const S = {
     modo: 'reaccion', cmp: 'catalyst', pausado: false, forma: 'media',
+    zoom: false,                    // gráfica ampliada (solo Reacción y Comparación)
     mundos: [], choque: new Choque(), tmax: 10, ymax: 1, cmpListo: false, ganador: -1, tSello: 0, finRegistrado: false,
 };
 const elId = (id) => document.getElementById(id);
 
 // ── Retícula ─────────────────────────────────────────────────────────
+const EXTRA_ZOOM = 150;            // alto que gana la gráfica ampliada en el móvil
 function disponerReaccion(m) {
     if (!m) return {
         w: 1330, h: 696, tarjetas: [{ x: 0, y: 0, w: 1330, h: 556 }],
@@ -40,12 +42,12 @@ function disponerReaccion(m) {
         sello: { x: 1167, y: 628, m: false }, mandos: { x: 22, y: 372, w: 384 },
     };
     return {
-        w: 370, h: 1640, tarjetas: [{ x: 0, y: 0, w: 370, h: 500 }, { x: 0, y: 1018, w: 370, h: 446 }],
+        w: 370, h: 1640 + (S.zoom ? EXTRA_ZOOM : 0), tarjetas: [{ x: 0, y: 0, w: 370, h: 500 }, { x: 0, y: 1018, w: 370, h: 446 }],
         puestos: [{ x: 4, y: 10, esc: .86, sinZoom: true, sinLeyenda: false }],
         modelos: [{ cx: 185, cy: 1232, r: 154, txt: 'Modelo de moléculas', zoom: null, fs: 14.5 }],
         forma: { x: 185, y: 1030, centro: true },
         acciones: { x: 24, y: 1408, w: 322 },
-        panel: { x: 0, y: 516, w: 370, h: 486, m: true }, graf: { x: 0, y: 1480, w: 370, h: 160, m: true, tit: 'Reactivo transformado (%)' },
+        panel: { x: 0, y: 516, w: 370, h: 486, m: true }, graf: { x: 0, y: 1480, w: 370, h: 160 + (S.zoom ? EXTRA_ZOOM : 0), m: true, tit: 'Reactivo transformado (%)' },
         sello: { x: 185, y: 1460, m: true }, mandos: { x: 14, y: 324, w: 342 },
     };
 }
@@ -71,9 +73,10 @@ function disponerComparar(m) {
             modelo: { cx: 185, cy: y0 + 476, r: 130, txt: 'Modelo de moléculas', fs: 13.5, zoom: null },
             barra: { x: 40, y: y0 + 292, w: 290 }, texto: { x: 185, y: y0 + 326 }, mando: { x: 14, y: y0 + 622, w: 342 } };
     });
-    return { w: 370, h: 1776, tarjetas: [{ x: 0, y: 0, w: 370, h: 676 }, { x: 0, y: 692, w: 370, h: 676 }], lados,
-        graf: { x: 0, y: 1384, w: 370, h: 200, m: true, tit: 'Reactivo transformado (%)', filaLeyenda: true },
-        igual: { x: 0, y: 1600, w: 370, h: 176 }, sello: { m: true }, mandos: { x: 14, y: 1636, w: 342, compacto: true } };
+    const ex = S.zoom ? EXTRA_ZOOM : 0;
+    return { w: 370, h: 1776 + ex, tarjetas: [{ x: 0, y: 0, w: 370, h: 676 }, { x: 0, y: 692, w: 370, h: 676 }], lados,
+        graf: { x: 0, y: 1384, w: 370, h: 200 + ex, m: true, tit: 'Reactivo transformado (%)', filaLeyenda: true },
+        igual: { x: 0, y: 1600 + ex, w: 370, h: 176 }, sello: { m: true }, mandos: { x: 14, y: 1636 + ex, w: 342, compacto: true } };
 }
 function disponerChoque(m) {
     if (!m) return {          // zona de trabajo: círculo grande con sus mandos debajo; a la derecha, panel e historial
@@ -92,6 +95,7 @@ function disponerChoque(m) {
 }
 function calcularEscena() {          // devuelve true si cambia el tamaño del lienzo
     const movil = esMovil(), antes = CV_W + 'x' + CV_H;
+    if (ESC_MOVIL !== movil || S.modo === 'choque') S.zoom = false;   // al cambiar de layout o de modo se cierra la ampliación
     ESC_MOVIL = movil;
     LAY = S.modo === 'reaccion' ? disponerReaccion(movil) : S.modo === 'comparar' ? disponerComparar(movil) : disponerChoque(movil);
     CV_W = LAY.w; CV_H = LAY.h;
@@ -128,6 +132,38 @@ function colocarMandos() {
         barra.appendChild(acc); acc.classList.remove('en-lienzo');
         acc.style.left = acc.style.top = acc.style.width = '';
     }
+    colocarZoom();
+}
+// ── Ampliar la gráfica ───────────────────────────────────────────────
+// Escritorio: sobre la zona de arriba (sin tapar mandos, selector ni panel de estado). Móvil: la gráfica gana alto.
+function fondoZoom() {           // el rectángulo que se tapa en escritorio (null en el móvil)
+    if (ESC_MOVIL) return null;
+    return S.modo === 'comparar' ? { x: 0, y: 70, w: 1330, h: 410 } : { x: 0, y: 62, w: 900, h: 302 };
+}
+function zonaGrande() {          // donde se dibuja la gráfica ampliada
+    const F = fondoZoom();
+    return F ? { x: F.x + 18, y: F.y + 18, w: F.w - 36, h: F.h - 36 } : LAY.graf;
+}
+function colocarZoom() {
+    if (!LAY || !elId('zoom-graf')) return;
+    const b = elId('zoom-graf'), c = elId('zoom-cerrar'), G = LAY.graf, vista = !!G;
+    if (!vista) S.zoom = false;
+    b.hidden = !vista; c.hidden = true;
+    if (!vista) return;
+    const m = !!ESC_MOVIL;
+    colocarSobreLienzo(b, { x: G.x + G.w - 34, y: G.y + 6, w: 28 }, CV_W, CV_H);
+    b.setAttribute('aria-pressed', String(S.zoom));
+    b.textContent = S.zoom && m ? '✕' : '⤢';
+    b.setAttribute('aria-label', S.zoom && m ? 'Volver a la escena' : 'Ampliar la gráfica del reactivo transformado');
+    b.title = S.zoom && m ? 'Volver a la escena (Esc)' : 'Ampliar';
+    c.hidden = !(S.zoom && !m && vista);
+    if (!c.hidden) { const Z = zonaGrande(); colocarSobreLienzo(c, { x: Z.x + Z.w - 40, y: Z.y + 8, w: 32 }, CV_W, CV_H); }
+}
+function ampliar() {
+    S.zoom = !S.zoom;
+    if (calcularEscena()) { resizeCanvas(CV_W, CV_H); fitCanvas(); }
+    colocarZoom();
+    anunciar({ tag: 'zoom-' + S.zoom + '-' + Date.now(), txt: S.zoom ? i18n.t('Reactivo transformado (%), ampliada. Esc para volver.') : i18n.t('Gráfica de nuevo en su sitio.') });
 }
 
 // ── Mundos y estado ──────────────────────────────────────────────────
@@ -225,14 +261,24 @@ function dibujarReaccion() {
     ajustarEjes([w]);
     const g = LAY.graf;
     dibujarGrafica(g.x, g.y, g.w, g.h, [curvaGrafica(w, COL_DER, { fin: w.tFin != null ? i18n.t('{t} s: se acaban los reactivos', { t: coma(w.tFin) }) : null })],
-        S.tmax, S.ymax, g.m, g.tit && i18n.t(g.tit));
+        S.tmax, S.ymax, g.m, g.tit && i18n.t(g.tit), false, false, { hueco: 36, grande: S.zoom && ESC_MOVIL });
     if (w.tFin == null && w.pasos > 0) {            // velocidad actual, como dato y no como curva
-        const pt = i18n.t('ahora: {v} reacciones/s', { v: coma(w.velocidadActual(), 1) }), pw = ancho(pt, { fs: 14, w: 700 }) + 22;
-        forma(R(g.x + g.w - 20 - pw, g.y + 8, pw, 26, 13), { f: COL_DER, s: tinta(), sw: 1.5 });
-        T(g.x + g.w - 20 - pw / 2, g.y + 26, pt, { fs: 14, w: 700, a: 'middle', c: '#fff' });
+        if (g.m) pastillaAhora(w, g.x + g.w - 16, g.y + 38);      // móvil: bajo el botón ⤢, para no pisar el título
+        else pastillaAhora(w, g.x + g.w - 20 - 36, g.y + 8);
     }
     if (w.tFin != null) selloVR(i18n.t('¡REACCIÓN COMPLETA!'), i18n.t('en {t} s · {c}', { t: coma(w.tFin), c: w.nK > 0 ? plural(w.nK, 'con {n} catalizador', 'con {n} catalizadores') : i18n.t('sin catalizador') }), LAY.sello.x, LAY.sello.y, S.tSello, LAY.sello.m);
+    if (S.zoom && !ESC_MOVIL) {                      // ampliada, sobre la zona de arriba (los mandos y el panel de estado quedan a la vista)
+        const F = fondoZoom(), Z = zonaGrande(), cv = curvaGrafica(w, COL_DER, { fin: w.tFin != null ? i18n.t('{t} s: se acaban los reactivos', { t: coma(w.tFin) }) : null });
+        tarj(F, undefined, 20);
+        dibujarGrafica(Z.x, Z.y, Z.w, Z.h, [cv], S.tmax, S.ymax, false, g.tit && i18n.t(g.tit), false, false, { grande: true, hueco: 44 });
+        if (w.tFin == null && w.pasos > 0) pastillaAhora(w, Z.x + Z.w - 20 - 44, Z.y + 12);
+    }
     FORMA_DIBUJO = 'media';
+}
+function pastillaAhora(w, xd, y) {   // velocidad actual, como dato y no como curva (xd = borde derecho)
+    const pt = i18n.t('ahora: {v} reacciones/s', { v: coma(w.velocidadActual(), 1) }), pw = ancho(pt, { fs: 14, w: 700 }) + 22;
+    forma(R(xd - pw, y, pw, 26, 13), { f: COL_DER, s: tinta(), sw: 1.5 });
+    T(xd - pw / 2, y + 18, pt, { fs: 14, w: 700, a: 'middle', c: '#fff' });
 }
 function dibujarComparar() {
     LAY.tarjetas.forEach(t => tarj(t));
@@ -252,9 +298,9 @@ function dibujarComparar() {
     });
     ajustarEjes(S.mundos);
     const g = LAY.graf, ig = LAY.igual;
-    dibujarGrafica(g.x, g.y, g.w, g.h, S.mundos.map((w, i) => curvaGrafica(w, i ? COL_DER : COL_IZQ,
-        { lab: etiquetaLado(i).replace(/^[◀▶] /, (i ? '▶ ' : '◀ ')).replace(/^([◀▶] )([A-ZÁÉÍÓÚ])(?=[a-záéíóúñ])/, (m, p, l) => p + l.toLowerCase()), mitad: w.tMitad, labMitad: S.ganador === i ? coma(w.tMitad) + ' s' : null })),
-        S.tmax, S.ymax, g.m, g.tit && i18n.t(g.tit), g.filaLeyenda, true);
+    const curvas = S.mundos.map((w, i) => curvaGrafica(w, i ? COL_DER : COL_IZQ,
+        { lab: etiquetaLado(i).replace(/^[◀▶] /, (i ? '▶ ' : '◀ ')).replace(/^([◀▶] )([A-ZÁÉÍÓÚ])(?=[a-záéíóúñ])/, (m, p, l) => p + l.toLowerCase()), mitad: w.tMitad, labMitad: S.ganador === i ? coma(w.tMitad) + ' s' : null }));
+    dibujarGrafica(g.x, g.y, g.w, g.h, curvas, S.tmax, S.ymax, g.m, g.tit && i18n.t(g.tit), g.filaLeyenda, true, { hueco: 36, grande: S.zoom && ESC_MOVIL });
     tarj(ig, THEME.pillBg, 16);
     T(ig.x + 22, ig.y + 28, i18n.t('Igual en los dos'), { fs: 16.5, w: 600, c: THEME.textDim });
     if (S.cmpListo && S.ganador >= 0) {
@@ -262,6 +308,11 @@ function dibujarComparar() {
         const M = LAY.lados[S.ganador].modelo; // sobre el círculo de la reacción ganadora
         selloVR(i18n.t('¡MÁS DEPRISA!'), i18n.t('{l}: la mitad en {t} s', { l: L, t: coma(w.tMitad) }), M.cx, M.cy - 20, S.tSello, LAY.sello.m);
         explicarCarrera(M);
+    }
+    if (S.zoom && !ESC_MOVIL) {                      // ampliada, entre la fila de arriba y los mandos
+        const F = fondoZoom(), Z = zonaGrande();
+        tarj(F, undefined, 20);
+        dibujarGrafica(Z.x, Z.y, Z.w, Z.h, curvas, S.tmax, S.ymax, false, g.tit && i18n.t(g.tit), false, true, { grande: true, hueco: 44 });
     }
 }
 function dibujarChoque() {
@@ -378,7 +429,7 @@ function configurarPar() {
 }
 function cambiarModo(m) {
     if (m === S.modo) return;
-    S.modo = m;
+    S.modo = m; S.zoom = false;
     if (m === 'choque') S.choque.reiniciar(false);
     construir();
     actualizarUI();
@@ -399,6 +450,11 @@ function iniciarEventos(cv) {
         S.forma = b.dataset.forma; S.choque.colocar(); if (S.modo === 'reaccion') construir();
         document.querySelectorAll('[data-forma]').forEach(o => { const on = o === b; o.classList.toggle('active', on); o.setAttribute('aria-checked', String(on)); });
     }));
+    elId('zoom-graf').addEventListener('click', ampliar);
+    elId('zoom-cerrar').addEventListener('click', () => { if (S.zoom) ampliar(); });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && S.zoom && !document.querySelector('.panel-flotante:not([hidden]), .panel-retos:not([hidden]), .album-modal:not([hidden]), .theme-panel.open')) ampliar();
+    });
     elId('btn-pausa').addEventListener('click', () => pausar(!S.pausado));
     elId('btn-reiniciar').addEventListener('click', construir);
     // Mandos del gas

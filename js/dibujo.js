@@ -487,20 +487,23 @@ function panelEstado(x, y, w, h, e, m) {
 
 // ═════════ TIRA: VELOCIDAD DE REACCIÓN EN PAPEL (toda la reacción) ═════════
 // curvas: [{ pts:[[t, v]…], c, area, fin:'texto', lab:'texto', lx, ly, dash }]
-function dibujarGrafica(x, y, w, h, curvas, tmax, ymax, m, titulo, filaLeyenda, meta) {
-    const ink = tinta();
+// gr = { grande, hueco }: grande = ampliada (textos mayores, cuadrícula fina y lectura del valor); hueco = ancho libre a la derecha para el botón ⤢/✕
+function dibujarGrafica(x, y, w, h, curvas, tmax, ymax, m, titulo, filaLeyenda, meta, gr = {}) {
+    const ink = tinta(), G = !!gr.grande, hueco = gr.hueco || 0;
     forma(R(x + 4, y + 5, w, h, 16), { f: ink, op: .55 });
     forma(R(x, y, w, h, 16), { f: THEME.paper, s: ink, sw: 3 });
-    const gx = x + (m ? 54 : 70), gx1 = x + w - (m ? 18 : 30), gy = y + (m ? 46 : 40) + (filaLeyenda ? 30 : 0), gb = y + h - (m ? 30 : 26);
-    T(x + (m ? 16 : 20), y + 26, titulo || i18n.t('Reactivo transformado (%)'), { fs: m ? 14.5 : 16, w: 600, c: THEME.paperInk });
+    const gx = x + (m ? 54 : 70), gx1 = x + w - (m ? 18 : 30), gy = y + (m ? 46 : 40) + (filaLeyenda ? 30 : 0) + (G ? 6 : 0), gb = y + h - (m ? 30 : 26) - (G ? 4 : 0);
+    T(x + (m ? 16 : 20), y + (G ? 30 : 26), titulo || i18n.t('Reactivo transformado (%)'), { fs: G ? 18 : m ? 14.5 : 16, w: 600, c: THEME.paperInk });
     const div = tmax % 6 === 0 ? 6 : 5, paso = tmax / div;   // marcas en segundos enteros
     for (let i = 0; i <= div; i++) {
         const t = paso * i, xx = gx + t / tmax * (gx1 - gx);
+        if (G && i < div) linea(`M${xx + paso / 2 / tmax * (gx1 - gx)} ${gy} V${gb}`, THEME.paperGrid, 1, .55);
         linea(`M${xx} ${gy} V${gb}`, THEME.paperGrid, 1);
         TS(xx, gb + 18, `${Math.round(t)} s`, { fs: 14, a: 'middle', c: THEME.paperInk });
     }
     for (let j = 0; j <= 2; j++) {
         const yy = gb - j * (gb - gy) / 2;
+        if (G && j < 2) linea(`M${gx} ${yy - (gb - gy) / 4} H${gx1}`, THEME.paperGrid, 1, .55);
         linea(`M${gx} ${yy} H${gx1}`, THEME.paperGrid, 1);
         TS(gx - 8, yy + 4, coma(j * ymax / 2, ymax < 2 ? 1 : 0).replace(',0', '') + (ymax === 100 ? ' %' : ''), { fs: 14, a: 'end', c: THEME.paperInk });
     }
@@ -517,8 +520,8 @@ function dibujarGrafica(x, y, w, h, curvas, tmax, ymax, m, titulo, filaLeyenda, 
         const pts = cv.pts.map(([t, v]) => [gx + t / tmax * (gx1 - gx), gb - Math.min(1, v / ymax) * (gb - gy)]);
         const d = 'M' + pts.map(p => p.map(n => n.toFixed(1)).join(' ')).join(' L');
         if (cv.area) forma(`${d} L${pts[pts.length - 1][0]} ${gb} L${pts[0][0]} ${gb} Z`, { f: cv.c, op: .2 });
-        forma(d, { s: ink, sw: 6.5, lj: 'round', lc: 'round', op: .85 });
-        forma(d, { s: cv.c, sw: 4, lj: 'round', lc: 'round' });
+        forma(d, { s: ink, sw: G ? 8.5 : 6.5, lj: 'round', lc: 'round', op: .85 });
+        forma(d, { s: cv.c, sw: G ? 5.5 : 4, lj: 'round', lc: 'round' });
         const [lx, ly] = pts[pts.length - 1];
         if (cv.fin) {
             linea(`M${lx} ${gy} V${gb}`, CF.cam, 16, .5);
@@ -526,7 +529,7 @@ function dibujarGrafica(x, y, w, h, curvas, tmax, ymax, m, titulo, filaLeyenda, 
             const tw = ancho(cv.fin, { fs: 14, w: 600 }) + 22;
             forma(R(lx - tw - 14, gy - 8, tw, 26, 13), { f: THEME.paperInk, s: ink, sw: 1.5 });
             T(lx - 14 - tw / 2, gy + 10, cv.fin, { fs: 14, w: 600, a: 'middle', c: THEME.paper });
-        } else CC(lx, ly, 8, { f: cv.c, s: ink, sw: 2.5 });
+        } else CC(lx, ly, G ? 10 : 8, { f: cv.c, s: ink, sw: 2.5 });
         if (cv.mitad != null) {                             // dónde cruzó la mitad
             const mx = gx + cv.mitad / tmax * (gx1 - gx), my = gb - .5 * (gb - gy);
             CC(mx, my, 7, { f: cv.c, s: ink, sw: 2 });
@@ -537,8 +540,9 @@ function dibujarGrafica(x, y, w, h, curvas, tmax, ymax, m, titulo, filaLeyenda, 
             }
         }
     });
+    if (G) lecturaGrafica(curvas, tmax, ymax, gx, gx1, gy, gb);
     // nombres de las curvas en píldoras de color: a la derecha del título (o en una fila propia en el móvil)
-    let lx0 = x + w - 20;
+    let lx0 = x + w - 20 - hueco;
     const conLab = curvas.filter(cv => cv.lab);
     if (filaLeyenda) lx0 = x + 16;
     (filaLeyenda ? conLab : conLab.slice().reverse()).forEach(cv => {
@@ -548,6 +552,33 @@ function dibujarGrafica(x, y, w, h, curvas, tmax, ymax, m, titulo, filaLeyenda, 
         T(bx + tw / 2, by, cv.lab, { fs: 13.5, w: 700, a: 'middle', c: '#fff' });
         if (filaLeyenda) lx0 += tw + 8; else lx0 -= tw + 8;
     });
+}
+// Ampliada: el % transformado exacto junto al punto actual de cada curva y el tiempo sobre la línea del instante
+function pildoraPapel(x, y, txt, col, fs = 14) {
+    const w = ancho(txt, { fs, w: 700 }) + 20, h = fs + 12, ink = tinta();
+    forma(R(x - w / 2, y - h / 2, w, h, h / 2), { f: THEME.paper, s: col, sw: 2.2 });
+    T(x, y + fs * 0.36, txt, { fs, w: 700, a: 'middle', c: col });
+    return w;
+}
+function lecturaGrafica(curvas, tmax, ymax, gx, gx1, gy, gb) {
+    const fs = 14, vis = curvas.filter(cv => cv.pts.length);
+    if (!vis.length) return;
+    const tNow = Math.max(...vis.map(cv => cv.pts[cv.pts.length - 1][0])), xc = gx + Math.min(1, tNow / tmax) * (gx1 - gx);
+    linea(`M${xc} ${gy - 4} V${gb}`, THEME.paperInk, 1.6, .55);
+    const marcas = vis.map(cv => {
+        const [t, v] = cv.pts[cv.pts.length - 1], px = gx + Math.min(1, t / tmax) * (gx1 - gx), py = gb - Math.min(1, v / ymax) * (gb - gy);
+        const flecha = cv.lab && /^[◀▶]/.test(cv.lab) ? cv.lab[0] + ' ' : '';
+        const txt = flecha + coma(v, 1) + ' %', w = ancho(txt, { fs, w: 700 }) + 20;
+        const der = px + 18 + w <= gx1;
+        return { txt, x: der ? px + 18 + w / 2 : px - 18 - w / 2, y: py, c: cv.c };
+    }).sort((a, b) => a.y - b.y);
+    const sep = fs + 18;                                   // que no se monten
+    for (let i = 1; i < marcas.length; i++) if (marcas[i].y - marcas[i - 1].y < sep) marcas[i].y = marcas[i - 1].y + sep;
+    const tTxt = i18n.t('t = {t} s', { t: coma(tNow, 1) }), wt = ancho(tTxt, { fs, w: 700 }) + 20;
+    const ty = marcas.some(mk => mk.y > gb - 56) ? gy + 16 : gb - 16;   // el tiempo, pegado al eje (o arriba si la curva va baja)
+    const tx = Math.max(gx + wt / 2, Math.min(gx1 - wt / 2, xc));
+    marcas.forEach(mk => { mk.y = Math.max(gy + 48, Math.min(gb - 44, mk.y)); pildoraPapel(mk.x, mk.y, mk.txt, mk.c, fs); });
+    pildoraPapel(tx, ty, tTxt, THEME.paperInk, fs);
 }
 // % de reactivo transformado frente al tiempo: un punto por reacción y el instante actual
 function curvaDe(mundo) {
