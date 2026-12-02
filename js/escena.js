@@ -154,8 +154,8 @@ function colocarZoom() {
     colocarSobreLienzo(b, { x: G.x + G.w - 34, y: G.y + 6, w: 28 }, CV_W, CV_H);
     b.setAttribute('aria-pressed', String(S.zoom));
     b.textContent = S.zoom && m ? '✕' : '⤢';
-    b.setAttribute('aria-label', S.zoom && m ? 'Volver a la escena' : 'Ampliar la gráfica del reactivo transformado');
-    b.title = S.zoom && m ? 'Volver a la escena (Esc)' : 'Ampliar';
+    b.setAttribute('aria-label', i18n.t(S.zoom && m ? 'Volver a la escena' : 'Ampliar la gráfica del reactivo transformado'));
+    b.title = i18n.t(S.zoom && m ? 'Volver a la escena (Esc)' : 'Ampliar');
     c.hidden = !(S.zoom && !m && vista);
     if (!c.hidden) { const Z = zonaGrande(); colocarSobreLienzo(c, { x: Z.x + Z.w - 40, y: Z.y + 8, w: 32 }, CV_W, CV_H); }
 }
@@ -211,14 +211,14 @@ function etiquetaLado(i) {
 }
 
 // ── Mensajes del panel de estado ─────────────────────────────────────
-const plural = (n, uno, varios) => i18n.t(n === 1 ? uno : varios, { n });
+const plural = (n, uno, varios, extra) => i18n.t(n === 1 ? uno : varios, Object.assign({ n }, extra));
 function estadoPanel(w) {
     const nK = w.nK, n = [w.contar('A'), w.contar('B'), w.contar('C'), w.contar('K')];
     let e = { nivel: w.nivel, cat: nK > 0, n, cont: w.cont, nKreac: w.catalizadas, enEspera: S.pausado && w.pasos === 0 };
     if (w.tFin != null) {
         const t = coma(w.tFin, 1);
         let msg = i18n.t('Ya no quedan parejas de A y B: se han gastado los reactivos.') + ' ' +
-            (nK > 0 ? plural(nK, 'Con {n} catalizador ha tardado ' + t + ' s.', 'Con {n} catalizadores ha tardado ' + t + ' s.') + ' ' + i18n.t('El catalizador sale intacto.')
+            (nK > 0 ? plural(nK, 'Con {n} catalizador ha tardado {t} s.', 'Con {n} catalizadores ha tardado {t} s.', { t }) + ' ' + i18n.t('El catalizador sale intacto.')
                     : i18n.t('Sin catalizador ha tardado {t} s.', { t }));
         if (w.nA !== w.nB) msg += ' ' + i18n.t('Sobra {x}: el limitante era {y}.', { x: w.nA > w.nB ? 'A' : 'B', y: w.nA > w.nB ? 'B' : 'A' });
         Object.assign(e, { tag: i18n.t('REACCIÓN COMPLETA'), col: CF.cam, msg,

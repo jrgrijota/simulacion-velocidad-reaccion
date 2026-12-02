@@ -62,7 +62,7 @@ function suave(d, col, op, px) {
     else forma(d, { f: col, op: op * 0.45 });
 }
 const ang = (x, y, a, r) => [x + Math.cos(a) * r, y + Math.sin(a) * r];
-const coma = (x, d = 1) => x.toFixed(d).replace('.', ',');
+const coma = (x, d = 1) => i18n.num(x, d);
 const TS = (x, y, s, o = {}) => T(x, y, s, Object.assign({ sys: true }, o));
 function ancho(s, o) { return anchoT(s, o); }
 // Parte un texto en líneas que caben en w (con las medidas del lienzo)
@@ -510,7 +510,7 @@ function dibujarGrafica(x, y, w, h, curvas, tmax, ymax, m, titulo, filaLeyenda, 
         const yy = gb - j * (gb - gy) / 2;
         if (G && j < 2) linea(`M${gx} ${yy - (gb - gy) / 4} H${gx1}`, THEME.paperGrid, 1, .55);
         linea(`M${gx} ${yy} H${gx1}`, THEME.paperGrid, 1);
-        TS(gx - 8, yy + 4, coma(j * ymax / 2, ymax < 2 ? 1 : 0).replace(',0', '') + (ymax === 100 ? ' %' : ''), { fs: 14, a: 'end', c: THEME.paperInk });
+        TS(gx - 8, yy + 4, coma(j * ymax / 2, ymax < 2 ? 1 : 0).replace(/[.,]0$/, '') + (ymax === 100 ? ' %' : ''), { fs: 14, a: 'end', c: THEME.paperInk });
     }
     if (meta) {                                             // la mitad: ahí se decide la carrera de Comparación
         const ym = gb - (gb - gy) / 2;

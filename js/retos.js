@@ -20,9 +20,9 @@ const RETOS_VR = crearRetos({
     },
     album: {
         ids: ['eficaz', 'energia', 'orient', 'completa', 'cat', 'sobra'],
-        mini: (k) => ({ eficaz: { txt: '✓', col: '#34e3a8', titulo: 'Choque eficaz' }, energia: { txt: 'Eₐ', col: '#ff8a6a', titulo: 'Poca energía' },
+        mini: (k) => { const m = ({ eficaz: { txt: '✓', col: '#34e3a8', titulo: 'Choque eficaz' }, energia: { txt: 'Eₐ', col: '#ff8a6a', titulo: 'Poca energía' },
             orient: { txt: '↻', col: '#ffb08a', titulo: 'Mal orientadas' }, completa: { txt: '100', col: '#ffd84a', titulo: 'Reacción completa' },
-            cat: { txt: 'K', col: '#a78bfa', titulo: 'Con catalizador' }, sobra: { txt: '±', col: '#7fb0ff', titulo: 'Sobra reactivo' } }[k]),
+            cat: { txt: 'K', col: '#a78bfa', titulo: 'Con catalizador' }, sobra: { txt: '±', col: '#7fb0ff', titulo: 'Sobra reactivo' } })[k]; return Object.assign({}, m, { titulo: i18n.t(m.titulo) }); },
         celda: (k, ok) => {
             const t = { eficaz: ['Choque eficaz', 'energía y orientación'], energia: ['Poca energía', 'rebotan sin llegar a Eₐ'], orient: ['Mal orientadas', 'sitios que no se tocan'],
                 completa: ['Reacción completa', 'se acaban los reactivos'], cat: ['Con catalizador', 'completa con K'], sobra: ['Sobra reactivo', 'A y B distintos'] }[k];
