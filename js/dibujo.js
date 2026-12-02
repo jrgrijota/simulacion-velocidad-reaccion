@@ -125,8 +125,8 @@ function spriteMol(t, s, k, llA, llB) {
 }
 function letraMol(t, x, y, s) {
     if (t === 'K') T(x, y + 4 * s, 'K', { fs: 11 * s, w: 700, a: 'middle', c: '#1c1240', sys: true });
-    else if (t === 'C') { if (s >= 1 && s < 2) T(x, y + 3.4 * s, 'C', { fs: 9 * s, w: 700, a: 'middle', c: '#eafff3', sys: true }); }
-    else if (s >= .85 && s < 2.2) T(x + .3 * s, y + 3.6 * s, t, { fs: 9.5 * s, w: 700, a: 'middle', c: '#fff', sys: true });
+    else if (t === 'C') { if (s >= 1 && s < 2) T(x, y + 3.4 * s, 'C', { fs: 9 * s, w: 700, a: 'middle', c: '#eafff3', sys: true, fija: true }); }
+    else if (s >= .85 && s < 2.2) T(x + .3 * s, y + 3.6 * s, t, { fs: 9.5 * s, w: 700, a: 'middle', c: '#fff', sys: true, fija: true });
 }
 // Átomo gris de las moléculas complejas (rodea al átomo grande y esconde el sitio reactivo)
 function atomoG(px, py, x, y, s, ink) {
@@ -141,7 +141,7 @@ function molAB(x, y, a, t, s = 1) {
         CC(x, y, 10.6 * s, { f: CF.sitio, s: ink, sw: 1.6 * s });
         CC(x, y, 8.6 * s, { f: t === 'A' ? 'g:molA' : 'g:molB', s: ink, sw: 1.2 * s });
         EE(x - 2.8 * s, y - 3.2 * s, 3 * s, 1.9 * s, -30, { f: '#fff', op: .55 });
-        if (!_SIN_LETRA && s >= .85 && s < 2.2) T(x + .3 * s, y + 3.6 * s, t, { fs: 9.5 * s, w: 700, a: 'middle', c: '#fff', sys: true });
+        if (!_SIN_LETRA && s >= .85 && s < 2.2) T(x + .3 * s, y + 3.6 * s, t, { fs: 9.5 * s, w: 700, a: 'middle', c: '#fff', sys: true, fija: true });
         return;
     }
     if (FORMA_DIBUJO === 'compleja') [2.25, -2.25].forEach(da => atomoG(x + Math.cos(a + da) * 11 * s, y + Math.sin(a + da) * 11 * s, x, y, s, ink));
@@ -151,7 +151,7 @@ function molAB(x, y, a, t, s = 1) {
     CC(x, y, 8 * s, { f: t === 'A' ? 'g:molA' : 'g:molB', s: ink, sw: 1.9 * s });
     EE(x - 2.6 * s, y - 3 * s, 2.8 * s, 1.8 * s, -30, { f: '#fff', op: .55 });
     extremos.forEach(([ex, ey]) => CC(ex, ey, 4.8 * s, { f: 'g:molS', s: ink, sw: 1.7 * s }));
-    if (!_SIN_LETRA && s >= .85 && s < 2.2) T(x + .3 * s, y + 3.6 * s, t, { fs: 9.5 * s, w: 700, a: 'middle', c: '#fff', sys: true });
+    if (!_SIN_LETRA && s >= .85 && s < 2.2) T(x + .3 * s, y + 3.6 * s, t, { fs: 9.5 * s, w: 700, a: 'middle', c: '#fff', sys: true, fija: true });
 }
 function molC(x, y, a, s = 1) {
     const ink = tinta(), ca = Math.cos(a), sa = Math.sin(a), px = -sa, py = ca, D = 9.6 * s;
@@ -161,7 +161,7 @@ function molC(x, y, a, s = 1) {
             CC(px2, py2, 8.6 * s, { f, s: ink, sw: 1.8 * s });
             CC(px2 - 2.8 * s, py2 - 3.1 * s, 2.4 * s, { f: '#fff', op: .55 });
         });
-        if (!_SIN_LETRA && s >= 1 && s < 2) T(x, y + 3.4 * s, 'C', { fs: 9 * s, w: 700, a: 'middle', c: '#eafff3', sys: true });
+        if (!_SIN_LETRA && s >= 1 && s < 2) T(x, y + 3.4 * s, 'C', { fs: 9 * s, w: 700, a: 'middle', c: '#eafff3', sys: true, fija: true });
         else if (!_SIN_LETRA && s >= 2) T(x, y + D + 8 * s + 40, 'C', { fs: 20, w: 700, a: 'middle', c: '#7fe3ae' });
         return;
     }
@@ -188,7 +188,7 @@ function molC(x, y, a, s = 1) {
         CC(p[0] - r * .32 * s, p[1] - r * .36 * s, r * .28 * s, { f: '#fff', op: .6 });
     });
     if (_SIN_LETRA) { /* la letra se pone aparte, sin girar */ }
-    else if (s >= 1 && s < 2) T(x, y + 3.4 * s, 'C', { fs: 9 * s, w: 700, a: 'middle', c: '#eafff3', sys: true });
+    else if (s >= 1 && s < 2) T(x, y + 3.4 * s, 'C', { fs: 9 * s, w: 700, a: 'middle', c: '#eafff3', sys: true, fija: true });
     else if (s >= 2) T(x, y + D + 8 * s + 40, 'C', { fs: 20, w: 700, a: 'middle', c: '#7fe3ae' });
 }
 function molK(x, y, a, s = 1, llenaA = false, llenaB = false) {
@@ -330,11 +330,16 @@ function puestoBase(o) {
     }
     // leyenda del gas, fuera del objeto (arriba a la izquierda)
     if (!sinLeyenda) {
-        const lx = 16, ly = 22;
+        const lx = 16, ly = 22;   // fs 11 → 15 en pantalla: no llega al rótulo de la temperatura
         RR(lx, ly, 14, 14, 3.5, { f: '#fff', fo: .12, s: THEME.textDim, sw: 1.4 });
-        TS(lx + 22, ly + 12, i18n.t('A y B: gases invisibles'), { fs: 14.5, c: THEME.textDim });
+        TS(lx + 22, ly + 12, i18n.t('A y B: gases invisibles'), { fs: 11, c: THEME.textDim });
         RR(lx, ly + 24, 14, 14, 3.5, { f: CF.gasC, fo: .75, s: ink, sw: 1.4 });
-        TS(lx + 22, ly + 36, i18n.t('C: gas de color (sí se ve)'), { fs: 14.5, c: THEME.textDim });
+        // si no cabe antes del rótulo de la temperatura, el paréntesis baja a otra línea
+        const tC = i18n.t('C: gas de color (sí se ve)'), iP = tC.indexOf(' (');
+        if (iP > 0 && lx + 22 + ancho(tC, { fs: 11, sys: true }) > TX - 62 - 8) {
+            TS(lx + 22, ly + 36, tC.slice(0, iP), { fs: 11, c: THEME.textDim });
+            TS(lx + 22, ly + 54, tC.slice(iP + 1), { fs: 11, c: THEME.textDim });
+        } else TS(lx + 22, ly + 36, tC, { fs: 11, c: THEME.textDim });
     }
 }
 // Lo que cambia en cada fotograma: el nombre del nivel y los dígitos del cronómetro
@@ -480,7 +485,7 @@ function panelEstado(x, y, w, h, e, m) {
         if (t === 'C') molC(ix, iy, .5, 1.1); else if (t === 'K') molK(ix, iy, -1.6, 1); else molAB(ix, iy, -.5, t, 1.1);
         T(ix + 25, iy + 8, String(n), { fs: 22, w: 600, c: THEME.text });
         const nom = { A: 'reactivo A', B: 'reactivo B', C: 'producto C', K: 'catalizador' }[t];
-        TS(ix - 14, iy + 34, i18n.t(nom), { fs: m ? 13.5 : 14.5, c: THEME.textDim });
+        TS(ix - 14, iy + 34, i18n.t(nom), { fs: m ? 12 : 11, c: THEME.textDim });   // 11 → 15 en pantalla: así caben los cuatro
     });
     TS(px, dy + 100, e.pie, { fs: 17, c: THEME.textDim });
 }

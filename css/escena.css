@@ -45,9 +45,9 @@ body .barra-sus .acciones-sim { grid-column: 3; grid-row: 1; justify-self: end; 
    en la misma vertical y los valores quedan alineados a la derecha. */
 .mandos-fila { --col-nom: calc(var(--u) * 126); --col-val: calc(var(--u) * 84); gap: calc(var(--u) * 2); }
 .mandos-fila .fila-deslizador { display: grid; grid-template-columns: var(--col-nom) minmax(0, 1fr) var(--col-val); align-items: center; column-gap: calc(var(--u) * 14); height: calc(var(--u) * 40); }
-body .mandos-fila .fila-deslizador label { display: flex; align-items: center; gap: calc(var(--u) * 8); width: auto; min-width: 0; color: var(--title); font: 600 calc(var(--u) * 16) var(--font-fun); white-space: nowrap; }
+body .mandos-fila .fila-deslizador label { display: flex; align-items: center; gap: calc(var(--u) * 8); width: auto; min-width: 0; color: var(--title); font: 600 calc(var(--u) * var(--l16)) var(--font-fun); white-space: nowrap; }
 .mandos-fila .fila-deslizador input[type="range"] { width: 100%; min-width: 0; }
-.mandos-fila .fila-deslizador .valor { width: auto; min-width: 0; text-align: right; font: 700 calc(var(--u) * 16.5) var(--font-fun); white-space: nowrap; }
+.mandos-fila .fila-deslizador .valor { width: auto; min-width: 0; text-align: right; font: 700 calc(var(--u) * var(--l16-5)) var(--font-fun); white-space: nowrap; }
 #mandos-comun.compacto { --col-nom: calc(var(--u) * 126); --col-val: calc(var(--u) * 88); }
 #mandos-comun.compacto .fila-deslizador { height: calc(var(--u) * 36); }
 #mandos-izq, #mandos-der { --col-nom: calc(var(--u) * 126); --col-val: calc(var(--u) * 40); width: calc(100% * 616 / 1330); }
@@ -58,20 +58,20 @@ body.cmp-texto #mandos-izq, body.cmp-texto #mandos-der { --col-val: calc(var(--u
 /* ── Choque: energía (nombre y valor arriba, barra, extremos), botones y nota ── */
 #mandos-choque { display: flex; flex-direction: column; }
 #mandos-choque .fila-slider { align-items: center; }
-body #mandos-choque .fila-slider label { font: 600 calc(var(--u) * 17.5) var(--font-fun); color: var(--title); }
+body #mandos-choque .fila-slider label { font: 600 calc(var(--u) * var(--l17-5)) var(--font-fun); color: var(--title); }
 #mandos-choque .valor-slider { min-width: calc(var(--u) * 28); text-align: right; }
 #mandos-choque input[type="range"] { width: 100%; margin: calc(var(--u) * 6) 0 calc(var(--u) * 2); }
-#mandos-choque .slider-bounds { margin-bottom: calc(var(--u) * 10); font-size: calc(var(--u) * 14.5); }
+#mandos-choque .slider-bounds { margin-bottom: calc(var(--u) * 10); font-size: calc(var(--u) * var(--l14-5)); }
 /* Escritorio: los mandos de Choque en una fila bajo el círculo */
 #mandos-choque.en-fila { display: grid; grid-template-columns: 1fr auto; column-gap: calc(var(--u) * 28); align-items: center; }
 #mandos-choque.en-fila > :not(.botones-choque) { grid-column: 1; }
 #mandos-choque.en-fila .slider-bounds { margin-bottom: 0; }
 #mandos-choque.en-fila .botones-choque { grid-column: 2; grid-row: 1 / span 3; grid-template-columns: auto auto; }
-#mandos-choque.en-fila .botones-choque .boton-suelto { height: calc(var(--u) * 44); font-size: calc(var(--u) * 17); padding: 0 calc(var(--u) * 22); }
+#mandos-choque.en-fila .botones-choque .boton-suelto { height: calc(var(--u) * 44); font-size: calc(var(--u) * var(--l17)); padding: 0 calc(var(--u) * 22); }
 .botones-choque { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 14); }
-.botones-choque .boton-suelto { height: calc(var(--u) * 38); font-size: calc(var(--u) * 16); padding: 0 calc(var(--u) * 12); justify-content: center; white-space: nowrap; }
+.botones-choque .boton-suelto { height: calc(var(--u) * 38); font-size: calc(var(--u) * var(--l16)); padding: 0 calc(var(--u) * 12); justify-content: center; white-space: nowrap; }
 .boton-lanzar { border: 3px solid var(--accent); color: var(--accent); }
-#mandos-choque .nota-mando { margin: calc(var(--u) * 8) 0 0; font-size: calc(var(--u) * 13); line-height: 1.4; }
+#mandos-choque .nota-mando { margin: calc(var(--u) * 8) 0 0; font-size: calc(var(--u) * var(--l13)); line-height: 1.4; }
 
 /* ── Álbum: seis sellos ── */
 .album-mini.album-vr { grid-template-columns: repeat(6, 1fr); gap: 6px; }
@@ -104,18 +104,18 @@ body .barra-sus #frase:empty { display: none; }
 /* Reacción: sin franja de contexto; Pausar y Reiniciar viven bajo el círculo del modelo */
 body.modo-reaccion .barra-sus, body.modo-choque .barra-sus { display: none; }
 #escena .acciones-sim.en-lienzo { position: absolute; display: flex; gap: calc(var(--u) * 14); }
-#escena .acciones-sim.en-lienzo .boton-suelto { flex: 1; justify-content: center; height: calc(var(--u) * 40); font-size: calc(var(--u) * 16); padding: 0 calc(var(--u) * 16); white-space: nowrap; }
+#escena .acciones-sim.en-lienzo .boton-suelto { flex: 1; justify-content: center; height: calc(var(--u) * 40); font-size: calc(var(--u) * var(--l16)); padding: 0 calc(var(--u) * 16); white-space: nowrap; }
 body.modo-choque #escena .acciones-sim { display: none; }
 
 /* Comparación (escritorio): la franja de contexto desaparece; selector y botones van dentro de la escena */
 @media (min-width: 761px) { body.modo-comparar .barra-sus { display: none; } }
 #escena .cmpvar.en-lienzo { position: absolute; transform: translateX(-50%); height: calc(var(--u) * 44); padding: calc(var(--u) * 3); gap: calc(var(--u) * 2); }
-#escena .cmpvar.en-lienzo .carril-btn { height: calc(var(--u) * 36); padding: 0 calc(var(--u) * 20); font-size: calc(var(--u) * 16.5); }
+#escena .cmpvar.en-lienzo .carril-btn { height: calc(var(--u) * 36); padding: 0 calc(var(--u) * 20); font-size: calc(var(--u) * var(--l16-5)); }
 body:not(.modo-comparar) #escena .cmpvar { display: none; }
 /* Choque: forma de las moléculas, arriba a la izquierda de la zona de trabajo */
 #escena .forma-choque.centrado { transform: translateX(-50%); }
 #escena .forma-choque { position: absolute; height: calc(var(--u) * 42); padding: calc(var(--u) * 3); gap: calc(var(--u) * 2); }
-#escena .forma-choque .carril-btn { height: calc(var(--u) * 34); padding: 0 calc(var(--u) * 16); font-size: calc(var(--u) * 15.5); }
+#escena .forma-choque .carril-btn { height: calc(var(--u) * 34); padding: 0 calc(var(--u) * 16); font-size: calc(var(--u) * var(--l15-5)); }
 @media (max-width: 1180px) { .ecuacion { display: none; } }
 /* El título no cabe junto a los modos por debajo de ~1080 px: los modos bajan a su propia fila */
 @media (max-width: 1080px) {
@@ -129,9 +129,9 @@ body:not(.modo-comparar) #escena .cmpvar { display: none; }
     position: absolute; display: inline-flex; align-items: center; justify-content: center;
     height: calc(var(--u) * 28); padding: 0; border-radius: calc(var(--u) * 8);
     border: 1.5px solid #6f8aa1; background: #eef5fb; color: #24323f;
-    font: 700 calc(var(--u) * 16) system-ui, sans-serif; cursor: pointer; box-shadow: 0 2px 0 rgba(7, 26, 43, .35);
+    font: 700 calc(var(--u) * var(--l16)) system-ui, sans-serif; cursor: pointer; box-shadow: 0 2px 0 rgba(7, 26, 43, .35);
 }
 .boton-zoom:hover, .boton-zoom[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 .boton-zoom:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.boton-zoom-cerrar { height: calc(var(--u) * 32); font-size: calc(var(--u) * 17); }
+.boton-zoom-cerrar { height: calc(var(--u) * 32); font-size: calc(var(--u) * var(--l17)); }
 body.theme-contrast .boton-zoom { background: #000; color: #fff; border-color: #ffff00; }
