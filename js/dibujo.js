@@ -109,14 +109,18 @@ function cilindro(cx, cy, r, h, fLado, fTapa, sw = 2.5) {
 let _SIN_LETRA = false;
 let FORMA_DIBUJO = 'media';           // forma de A, B y C que se dibuja ahora (sencilla | media | compleja)
 const _sprites = {};
-function spriteMol(t, s, k, llA, llB) {
+// ia (opcional): índice de ángulo (de NANG pasos); el sprite sale ya girado y se copia sin rotar, que es mucho más barato
+const NANG = 64, TAU = 2 * Math.PI;
+function spriteMol(t, s, k, llA, llB, ia) {
     const dpr = pixelDensity(), esc = k * dpr;
-    const clave = [t, s, Math.round(esc * 100), llA ? 1 : 0, llB ? 1 : 0, temaActual(), t === 'K' ? '' : FORMA_DIBUJO].join('|');
+    const clave = [t, s, Math.round(esc * 100), llA ? 1 : 0, llB ? 1 : 0, temaActual(), t === 'K' ? '' : FORMA_DIBUJO, ia === undefined ? '' : ia].join('|');
     let sp = _sprites[clave];
     if (sp) return sp;
+    if (Object.keys(_sprites).length > 900) for (const q in _sprites) delete _sprites[q];     // al cambiar de tamaño o de tema no se acumulan los viejos
     const R = (t === 'C' ? 20 : t === 'K' ? 18 : 17) * s * (t !== 'K' && FORMA_DIBUJO === 'compleja' ? 1.45 : 1), N = Math.ceil(2 * R * esc) + 2;
     const cv = document.createElement('canvas'); cv.width = cv.height = N;
     const c = cv.getContext('2d'); c.setTransform(esc, 0, 0, esc, N / 2, N / 2);
+    if (ia !== undefined) c.rotate(ia * 2 * Math.PI / NANG);
     const antes = CTX_FUERA; CTX_FUERA = c; _SIN_LETRA = true;
     try {
         if (t === 'K') molK(0, 0, 0, s, llA, llB); else if (t === 'C') molC(0, 0, 0, s); else molAB(0, 0, 0, t, s);
@@ -356,13 +360,14 @@ function dibujarPuesto(x, y, esc, o) {
     const dpr = pixelDensity(), conv = Math.min(1, o.conv);
     const fuente = document.fonts && document.fonts.check('600 16px Fredoka') ? 1 : 0;
     // La caché ya no depende de la conversión: solo del tema, la temperatura y si ha terminado
-    const key = [temaActual(), o.nivel, o.terminada ? 1 : 0, o.sinZoom ? 1 : 0, o.sinLeyenda ? 1 : 0, dpr, fuente].join('|');
+    const key = [temaActual(), o.nivel, o.terminada ? 1 : 0, o.sinZoom ? 1 : 0, o.sinLeyenda ? 1 : 0, dpr, esc, fuente].join('|');
     // Un par de lienzos (fondo y frente) por puesto: en Comparación hay dos puestos con estados distintos
     const clave = [o.sinZoom ? 'z' : 'n', o.sinLeyenda ? 'l' : 'n', Math.round(x), Math.round(y)].join('|');
     let c = _cachePuesto[clave];
     if (!c) c = _cachePuesto[clave] = { fondo: document.createElement('canvas'), frente: document.createElement('canvas'), key: '' };
     if (c.key !== key) {
-        const prep = cv => { cv.width = Math.ceil(PU.W * dpr); cv.height = Math.ceil(PU.H * dpr); const k = cv.getContext('2d'); k.setTransform(dpr, 0, 0, dpr, 0, 0); k.clearRect(0, 0, PU.W, PU.H); return k; };
+        // la caché se guarda ya a la escala en que se ve (dpr · esc): se copia 1:1 y sin remuestrear
+        const de = dpr * esc, prep = cv => { cv.width = Math.ceil(PU.W * de); cv.height = Math.ceil(PU.H * de); const k = cv.getContext('2d'); k.setTransform(de, 0, 0, de, 0, 0); k.clearRect(0, 0, PU.W, PU.H); return k; };
         const kFondo = prep(c.fondo), kFrente = prep(c.frente);
         CTX_FUERA = kFondo;
         try { puestoBase({ conv: 0, nivel: o.nivel, terminada: o.terminada, sinZoom: o.sinZoom, sinLeyenda: o.sinLeyenda, partir: () => { CTX_FUERA = kFrente; } }); } finally { CTX_FUERA = null; }
@@ -373,7 +378,7 @@ function dibujarPuesto(x, y, esc, o) {
     ctx.drawImage(c.fondo, 0, 0, PU.W, PU.H);
     if (conv > 0.005 && PU.cuerpo) {          // gas C de color: se pinta en directo dentro del balón
         const { FX, FR, FY, NTOP } = PU;
-        ctx.save(); ctx.clip(new Path2D(PU.cuerpo));
+        ctx.save(); ctx.clip(PU.cuerpoP2D || (PU.cuerpoP2D = new Path2D(PU.cuerpo)));
         RR(FX - FR, NTOP, 2 * FR, FY + FR - NTOP, 0, { f: 'g:gasC', op: conv * .6 });
         ctx.restore();
     }
@@ -412,9 +417,15 @@ function dibujarModelo(cx, cy, r, mundo, texto, zoom, fsR, extra) {
         const base = ctx.getTransform();
         ['A', 'B', 'C', 'K'].forEach(t => mundo.mol.forEach(m => {
             if (m.tipo !== t) return;
-            const sp = spriteMol(t, ESC_MOL, k, t === 'K' && !!m.slotA, t === 'K' && !!m.slotB);
-            ctx.setTransform(base); ctx.translate(m.x, m.y); ctx.rotate(m.angulo);
-            ctx.drawImage(sp.cv, -sp.R, -sp.R, 2 * sp.R, 2 * sp.R);
+            if (t === 'K') {
+                const sp = spriteMol(t, ESC_MOL, k, !!m.slotA, !!m.slotB);
+                ctx.setTransform(base); ctx.translate(m.x, m.y); ctx.rotate(m.angulo);
+                ctx.drawImage(sp.cv, -sp.R, -sp.R, 2 * sp.R, 2 * sp.R);
+            } else {      // A, B y C: el sprite ya viene girado (64 pasos de 5,6°), sin rotar en cada fotograma
+                const ia = Math.round(((m.angulo % TAU + TAU) % TAU) / TAU * NANG) % NANG, sp = spriteMol(t, ESC_MOL, k, false, false, ia);
+                ctx.setTransform(base); ctx.translate(m.x, m.y);
+                ctx.drawImage(sp.cv, -sp.R, -sp.R, 2 * sp.R, 2 * sp.R);
+            }
         }));
         ctx.setTransform(base);
         ['A', 'B', 'C', 'K'].forEach(t => mundo.mol.forEach(m => { if (m.tipo === t) letraMol(t, m.x, m.y, ESC_MOL); }));

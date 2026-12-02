@@ -135,3 +135,10 @@ body:not(.modo-comparar) #escena .cmpvar { display: none; }
 .boton-zoom:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .boton-zoom-cerrar { height: calc(var(--u) * 32); font-size: calc(var(--u) * var(--l17)); }
 body.theme-contrast .boton-zoom { background: #000; color: #fff; border-color: #ffff00; }
+
+/* Euskera: «Katalizatzaileak» es más largo que las demás etiquetas; columna del nombre más ancha para que no se salga ni roce el deslizador */
+html[lang="eu"] .mandos-fila, html[lang="eu"] #mandos-comun.compacto { --col-nom: calc(var(--u) * 152); }
+html[lang="eu"] #mandos-izq, html[lang="eu"] #mandos-der { --col-nom: calc(var(--u) * 152); }
+@media (max-width: 760px) {
+    html[lang="eu"] #mandos-izq, html[lang="eu"] #mandos-der { --col-nom: calc(var(--u) * 140); }
+}

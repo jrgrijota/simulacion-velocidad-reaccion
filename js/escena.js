@@ -380,7 +380,7 @@ function avanzar() {
             S.cmpListo = true; S.tSello = millis();
             const [a, b] = S.mundos;
             S.ganador = a.tMitad != null && b.tMitad != null ? (a.tMitad <= b.tMitad ? 0 : 1) : (a.tMitad != null ? 0 : 1);
-            retoCmp(S.cmp);
+            if (+elId('sl-izq').value !== +elId('sl-der').value) retoCmp(S.cmp);     // con los dos lados iguales no se compara nada
         }
         if (S.mundos.every(w => w.tFin != null)) pausar(true);
     }
