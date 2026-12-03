@@ -171,7 +171,7 @@ window.I18N_GL = {
   "vr-forma": "<strong>Forma das moléculas</strong> (nos tres modos): cantos máis lados reactivos ofrece a molécula, máis doado é que choque ben orientada. As esféricas reaccionan por calquera lado; as simples, por calquera dos seus dous extremos; nas complexas hai un só sitio reactivo, agochado entre outros átomos.",
   "vr-cat": "<strong>Catalizador (K):</strong> suxeita unha A e unha B xa ben orientadas e ofrécelles un camiño con <strong>menos enerxía de activación</strong>. Sae intacto e pode volver actuar.",
   "vr-gas": "<strong>A cor do matraz:</strong> A e B son gases invisibles; C é un gas de cor. O matraz tínguese segundo a cantidade de C que hai, non segundo a temperatura.",
-  "vr-nota": "O cronómetro marca segundos reais: a simulación dá 60 pasos por segundo, tamén en equipos lentos. O modelo de moléculas é unha ampliación imaxinada do que pasa dentro do matraz.",
+  "vr-nota": "O cronómetro marca segundos da simulación: a ritmo 1 son segundos reais (60 pasos por segundo, tamén en equipos lentos) e a cámara lenta van máis amodo. O modelo de moléculas é unha ampliación imaxinada do que pasa dentro do matraz.",
 
   // Retos y álbum de sellos
   "Álbum de sellos": "Álbum de selos",
@@ -304,5 +304,22 @@ window.I18N_GL = {
   "Solo cambia la temperatura.": "Só cambia a temperatura.",
   "Solo cambia la concentración: más o menos moléculas en el mismo balón.": "Só cambia a concentración: máis ou menos moléculas no mesmo matraz.",
   "Solo cambia la forma de las moléculas.": "Só cambia a forma das moléculas.",
-  "Solo reaccionan los choques con energía suficiente (más que Eₐ) y con los sitios reactivos de frente.": "Só reaccionan os choques con enerxía suficiente (máis ca Eₐ) e cos sitios reactivos de fronte."
+  "Solo reaccionan los choques con energía suficiente (más que Eₐ) y con los sitios reactivos de frente.": "Só reaccionan os choques con enerxía suficiente (máis ca Eₐ) e cos sitios reactivos de fronte.",
+  // Transporte, enlace para clase y teclado (v1.3)
+  "Enlace para clase": "Ligazón para a clase",
+  "Copia un enlace que abre la simulación tal como está ahora": "Copia unha ligazón que abre a simulación tal como está agora",
+  "Empezar": "Comezar",
+  "el modo Reacción": "o modo Reacción",
+  "el modo Comparación": "o modo Comparación",
+  "el modo Choque": "o modo Choque",
+  "Molécula A": "Molécula A",
+  "Molécula B": "Molécula B",
+  "Molécula A elegida": "Molécula A escollida",
+  "Molécula B elegida": "Molécula B escollida",
+  "{m} girada a {g} grados": "{m} xirada a {g} graos",
+  "Choque de dos moléculas. Flechas arriba y abajo: elegir la molécula; izquierda y derecha: girarla; Intro: lanzar.": "Choque de dúas moléculas. Frechas arriba e abaixo: escoller a molécula; esquerda e dereita: xirala; Intro: lanzar.",
+  "Simulación de la velocidad de reacción: moléculas, gráfica y panel de estado.": "Simulación da velocidade de reacción: moléculas, gráfica e panel de estado.",
+  "Flechas ↑ ↓: en el lienzo de Choque, elegir la molécula A o B": "Frechas ↑ ↓: no lenzo de Choque, escoller a molécula A ou B",
+  "Flechas ← →: girar la molécula elegida (Mayús: más fino)": "Frechas ← →: xirar a molécula escollida (Maiús: máis fino)",
+  "Intro: lanzar, con el lienzo de Choque enfocado": "Intro: lanzar, co lenzo de Choque enfocado"
 };

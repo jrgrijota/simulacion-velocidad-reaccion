@@ -23,7 +23,7 @@ const PRESETS = {
     shape:    { nom: 'Forma',              min: 1, max: 3,  izq: 1, der: 3 },
 };
 const S = {
-    modo: 'reaccion', cmp: 'catalyst', pausado: false, forma: 'media',
+    modo: 'reaccion', cmp: 'catalyst', pausado: false, fr: 0, forma: 'media',
     zoom: false,                    // gráfica ampliada (solo Reacción y Comparación)
     mundos: [], choque: new Choque(), tmax: 10, ymax: 1, cmpListo: false, ganador: -1, tSello: 0, finRegistrado: false,
 };
@@ -37,7 +37,7 @@ function disponerReaccion(m) {
         puestos: [{ x: 0, y: 0, esc: 1, sinZoom: false, sinLeyenda: false }],
         modelos: [{ cx: 664, cy: 266, r: 200, txt: 'Modelo: así imaginamos las moléculas', zoom: [ZOOM_P[0], ZOOM_P[1], 13], fs: 16 }],
         forma: { x: 664, y: 12, centro: true },
-        acciones: { x: 664 - 150, y: 500, w: 300 },
+        acciones: { x: 424, y: 500, w: 476 },
         panel: { x: 910, y: 20, w: 400, h: 516, m: false }, graf: { x: 0, y: 568, w: 1330, h: 128, m: false },
         sello: { x: 1167, y: 628, m: false }, mandos: { x: 22, y: 372, w: 384 },
     };
@@ -46,7 +46,7 @@ function disponerReaccion(m) {
         puestos: [{ x: 4, y: 10, esc: .86, sinZoom: true, sinLeyenda: false }],
         modelos: [{ cx: 185, cy: 1232, r: 154, txt: 'Modelo de moléculas', zoom: null, fs: 14.5 }],
         forma: { x: 185, y: 1030, centro: true },
-        acciones: { x: 24, y: 1408, w: 322 },
+        acciones: { x: 6, y: 1408, w: 358 },
         panel: { x: 0, y: 516, w: 370, h: 486, m: true }, graf: { x: 0, y: 1480, w: 370, h: 160 + (S.zoom ? EXTRA_ZOOM : 0), m: true, tit: 'Reactivo transformado (%)' },
         sello: { x: 185, y: 1460, m: true }, mandos: { x: 14, y: 324, w: 342 },
     };
@@ -63,7 +63,7 @@ function disponerComparar(m) {
                 barra: { x: cx - 150, y: 442, w: 300 }, texto: { x: cx, y: 474 }, mando: { x: i ? 846 : 24, y: 492, w: 452 } };
         });
         return { w: 1330, h: 696, tarjetas: [{ x: 0, y: 0, w: 1330, h: 540 }], lados, divisor: { x: 665, y1: 112, y2: 480 },
-            selector: { x: 665, y: 20 }, acciones: { x: 665 - 150, y: 492, w: 300 },
+            selector: { x: 665, y: 20 }, acciones: { x: 490, y: 492, w: 352 },
             graf: { x: 0, y: 552, w: 900, h: 144, m: false }, igual: { x: 916, y: 552, w: 414, h: 144 }, sello: { m: false },
             mandos: { x: 938, y: 588, w: 372, compacto: true } };
     }
@@ -84,7 +84,7 @@ function disponerChoque(m) {
         modelo: { cx: 440, cy: 282, r: 250, txt: 'Modelo: así imaginamos dos moléculas que chocan', fs: 16 },
         panel: { x: 896, y: 0, w: 434, h: 330, m: false },
         tira: { x: 896, y: 346, w: 434, h: 350, m: true }, sello: { x: 440, y: 50, m: true },
-        mandos: { x: 56, y: 590, w: 768, fila: true }, forma: { x: 18, y: 16 },
+        mandos: { x: 56, y: 590, w: 768, fila: true }, forma: { x: 18, y: 16 }, acciones: { x: 560, y: 14, w: 312 },
     };
     return {
         w: 370, h: 1434, tarjetas: [{ x: 0, y: 0, w: 370, h: 468 }],
@@ -122,7 +122,7 @@ function colocarMandos() {
         barraSel.insertBefore(sel, barraSel.querySelector('.acciones-sim') || null); sel.classList.remove('en-lienzo');
         sel.style.left = sel.style.top = '';
     }
-    // Pausar y Reiniciar: en Reacción bajo el círculo del modelo (sin franja propia en la cabecera); en Comparación, en la cabecera
+    // Pausa, ritmo, enlace y Reiniciar: en escritorio dentro de la escena (en Reacción bajo el círculo del modelo, en Choque arriba a la derecha); en el móvil, en Reacción bajo el modelo y en Comparación y Choque en la franja de la cabecera
     const acc = document.querySelector('.acciones-sim'), barra = document.querySelector('.barra-sus');
     if (LAY.acciones) {
         if (acc.parentElement !== elId('escena')) elId('escena').appendChild(acc);
@@ -178,13 +178,20 @@ function construir() {
     else if (S.modo === 'comparar') S.mundos = [new Mundo(configLado(0)), new Mundo(configLado(1))];
     else S.mundos = [];
     S.tmax = 10; S.ymax = 1; S.cmpListo = false; S.ganador = -1; S.finRegistrado = false; S.tSello = 0;
-    pausar(true);                       // cada reacción empieza parada: el alumno pulsa «Empezar»
+    pausar(S.modo !== 'choque');        // cada reacción empieza parada: el alumno pulsa «Empezar»
+    etiquetaPlay();
 }
-function pausar(v) {
-    S.pausado = v;
-    const inicio = v && S.mundos.length && S.mundos.every(w => w.pasos === 0), b = elId('btn-pausa');
-    b.textContent = inicio ? i18n.t('▶ Empezar') : v ? i18n.t('▶ Reanudar') : i18n.t('❚❚ Pausar');
-    b.classList.toggle('boton-lanzar', !!inicio);
+// Pausa común (js/escena-comun.js, apartado 10): aquí solo se traduce a S.pausado
+function pausar(v) { if (TIEMPO.ui) TIEMPO.ui.pausar(v); else TIEMPO.pausa = v; S.pausado = v; }
+// Al principio de una reacción el botón de reproducir dice «Empezar» (y se marca como acción principal)
+function etiquetaPlay() {
+    const b = document.querySelector('.transporte .boton-play'); if (!b) return;
+    const inicio = TIEMPO.pausa && S.modo !== 'choque' && S.mundos.length > 0 && S.mundos.every(w => w.pasos === 0);
+    if (b.dataset.inicio === String(inicio) && b.dataset.lang === i18n.lang && b.dataset.pausa === String(TIEMPO.pausa)) return;
+    b.dataset.inicio = String(inicio); b.dataset.lang = i18n.lang; b.dataset.pausa = String(TIEMPO.pausa);
+    b.classList.toggle('boton-lanzar', inicio);
+    if (!inicio && TIEMPO.ui) TIEMPO.ui.actualizar();
+    if (inicio) { const t = b.querySelector('.txt-l'); if (t) t.textContent = i18n.t('Empezar'); b.title = i18n.t('Empezar') + ' (␣)'; }
 }
 // Bajo el sello de Comparación: por qué ha ganado (o aviso si esta vez ha ganado el azar)
 function explicarCarrera(M) {
@@ -343,6 +350,8 @@ function setup() {
     cv.parent('canvas-container');
     iniciarSelectorTema();
     configurarPar();
+    // Pausa, paso a paso y cámara lenta (barra espaciadora, «.»): js/escena-comun.js
+    iniciarTransporte({ hueco: '#transporte', calentar: 0, alCambiar: etiquetaPlay });
     construir();
     iniciarEventos(cv.elt);
     fitCanvas();
@@ -350,20 +359,25 @@ function setup() {
 }
 const PASOS_REALES = 60, MAX_PASOS_FOTOGRAMA = 4;
 function avanzar() {
+    // Paso fijo: 60 pasos de simulación por segundo real, pase lo que pase con los fotogramas
+    // (a ritmo ½ o ¼, la mitad o la cuarta parte). En pausa, solo los pasos que se piden con ⏭.
+    // Si el equipo dibuja a 30 fps, se dan 2 pasos por fotograma y la reacción no va a cámara lenta.
+    S.pausado = TIEMPO.pausa;
+    S.acum = Math.min((S.acum || 0) + dtDelFotograma(Math.min(deltaTime || 16.7, 100), 1000 / PASOS_REALES) * PASOS_REALES / 1000, MAX_PASOS_FOTOGRAMA);
+    let n = Math.floor(S.acum + 1e-9); S.acum -= n;
+    S.fr = TIEMPO.pausa ? 0 : S.acum;        // entre dos pasos, las moléculas se dibujan donde van a estar
     if (S.modo === 'choque') {
-        const c = S.choque, antes = c.fase;
-        c.paso();
-        if (antes === 'vuelo' && c.fase === 'resultado') {
-            S.tSello = millis(); retoChoque(c.ultimo.kind);
-            retoSello(c.ultimo.kind);
+        const c = S.choque;
+        for (; n > 0; n--) {
+            const antes = c.fase;
+            c.paso();
+            if (antes === 'vuelo' && c.fase === 'resultado') {
+                S.tSello = millis(); retoChoque(c.ultimo.kind);
+                retoSello(c.ultimo.kind);
+            }
         }
         return;
     }
-    if (S.pausado) return;
-    // Paso fijo: 60 pasos de simulación por segundo real, pase lo que pase con los fotogramas.
-    // Si el equipo dibuja a 30 fps, se dan 2 pasos por fotograma y la reacción no va a cámara lenta.
-    S.acum = Math.min((S.acum || 0) + Math.min(deltaTime || 16.7, 100) * PASOS_REALES / 1000, MAX_PASOS_FOTOGRAMA);
-    let n = Math.floor(S.acum); S.acum -= n;
     for (; n > 0; n--) {
         S.mundos.forEach(w => w.paso());
     }
@@ -390,6 +404,7 @@ function draw() {
     vigilarRendimiento();
     clear();
     avanzar();
+    etiquetaPlay();
     if (S.modo === 'reaccion') dibujarReaccion(); else if (S.modo === 'comparar') dibujarComparar(); else dibujarChoque();
 }
 
@@ -413,6 +428,12 @@ function actualizarUI() {
         choque: i18n.t('Gira cada molécula arrastrándola y lánzalas una contra otra.'),
     }[S.modo];
     elId('frase').innerHTML = frase;
+    // El lienzo de Choque se maneja también con el teclado (↑ ↓ ← → e Intro)
+    const cvEl = document.querySelector('#canvas-container canvas');
+    if (cvEl) {
+        cvEl.setAttribute('tabindex', S.modo === 'choque' ? '0' : '-1');
+        cvEl.setAttribute('aria-label', S.modo === 'choque' ? i18n.t('Choque de dos moléculas. Flechas arriba y abajo: elegir la molécula; izquierda y derecha: girarla; Intro: lanzar.') : i18n.t('Simulación de la velocidad de reacción: moléculas, gráfica y panel de estado.'));
+    }
     document.querySelectorAll('input[type=range]').forEach(pintarRelleno);
     mostrarValores();
 }
@@ -455,7 +476,6 @@ function iniciarEventos(cv) {
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && S.zoom && !document.querySelector('.panel-flotante:not([hidden]), .panel-retos:not([hidden]), .album-modal:not([hidden]), .theme-panel.open')) ampliar();
     });
-    elId('btn-pausa').addEventListener('click', () => pausar(!S.pausado));
     elId('btn-reiniciar').addEventListener('click', construir);
     // Mandos del gas
     elId('sl-nivel').addEventListener('input', () => {
@@ -490,6 +510,22 @@ function iniciarEventos(cv) {
     const soltar = () => S.choque.soltar();
     cv.addEventListener('mousedown', pulsar); window.addEventListener('mousemove', mover); window.addEventListener('mouseup', soltar);
     cv.addEventListener('touchstart', pulsar, { passive: false }); cv.addEventListener('touchmove', mover, { passive: false });
+    // Lo mismo con el teclado: ↑ ↓ eligen la molécula, ← → la giran (Mayús: más fino), Intro lanza
+    cv.addEventListener('focus', () => { S.choque.selTec = S.choque.selTec || S.choque.A; });
+    cv.addEventListener('blur', () => { S.choque.selTec = null; });
+    cv.addEventListener('keydown', (e) => {
+        if (S.modo !== 'choque' || e.ctrlKey || e.metaKey || e.altKey) return;
+        const c = S.choque;
+        if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+            c.selTec = c.selTec === c.A ? c.B : c.A; e.preventDefault();
+            anunciar({ tag: 'sel-' + Date.now(), txt: i18n.t(c.selTec === c.A ? 'Molécula A elegida' : 'Molécula B elegida') });
+        } else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && c.fase === 'listo') {
+            const m = c.selTec || c.A, d = (e.key === 'ArrowRight' ? 1 : -1) * (e.shiftKey ? 2 : 15) * Math.PI / 180;
+            m.ang += d; c.girado = true; e.preventDefault();
+            const g = Math.round(((m.ang * 180 / Math.PI) % 360 + 360) % 360);
+            anunciar({ tag: 'giro-' + Date.now(), txt: i18n.t('{m} girada a {g} grados', { m: i18n.t(m === c.A ? 'Molécula A' : 'Molécula B'), g }) });
+        } else if (e.key === 'Enter') { e.preventDefault(); elId('btn-lanzar').click(); }
+    });
     cv.addEventListener('touchend', soltar); cv.addEventListener('touchcancel', soltar);
     // Paneles, pantalla completa, tema recordado
     iniciarPopover('btn-ayuda', 'panel-ayuda');
@@ -521,6 +557,7 @@ function iniciarEventos(cv) {
         tema:        (v) => { const t = { simulaciencia: 'marca', marca: 'marca', claro: 'light', oscuro: 'dark', contraste: 'contrast' }[v]; const b = t && document.querySelector(`.theme-opt[data-theme="${t}"]`); if (b) b.click(); },
         modo:        alias({ 'reacción': 'reaccion', comparacion: 'comparar', 'comparación': 'comparar' }, (v) => { if (['reaccion', 'comparar', 'choque'].includes(v)) cambiarModo(v); }),
         comparar:    alias({ catalizador: 'catalyst', temperatura: 'energy', cantidad: 'count', concentracion: 'count', forma: 'shape' }, (v) => { if (PRESETS[v]) cambiarComparacion(v); }),
+        forma:       alias({ esfericas: 'sencilla', 'esféricas': 'sencilla', simples: 'media', simple: 'media', complejas: 'compleja' }, (v) => { const b = document.querySelector(`[data-forma="${v}"]`); if (b) b.click(); }),
         temperatura: urlParam.range('sl-nivel'),
         a:           urlParam.range('sl-na'),
         b:           urlParam.range('sl-nb'),
@@ -529,5 +566,29 @@ function iniciarEventos(cv) {
         derecha:     urlParam.range('sl-der'),
         energia:     urlParam.range('sl-energia'),
         retos:       (v) => { if (['1', 'si', 'sí', 'true'].includes(v)) abrirRetos(); },
+        ...TIEMPO.ui.urlParam,
     });
+    // Enlace para clase: los mismos parámetros que lee aplicarParametrosUrl
+    iniciarEnlaceClase({ ruta: 'velocidad-reaccion', parametros: parametrosClase, nota: notaClase });
+    ayudaTeclado('panel-ayuda', [i18n.t('Flechas ↑ ↓: en el lienzo de Choque, elegir la molécula A o B'), i18n.t('Flechas ← →: girar la molécula elegida (Mayús: más fino)'), i18n.t('Intro: lanzar, con el lienzo de Choque enfocado')]);
+}
+// ═════════ ENLACE PARA CLASE (js/escena-comun.js, apartado 11) ═════════
+const CLAVE_CMP = { catalyst: 'catalizador', energy: 'temperatura', count: 'cantidad', shape: 'forma' };
+function parametrosClase(p) {
+    if (S.modo !== 'reaccion') p.set('modo', S.modo);
+    if (S.modo === 'comparar') p.set('comparar', CLAVE_CMP[S.cmp]);
+    if (S.forma !== 'media') p.set('forma', S.forma);
+    const v = (id) => elId(id).value, ini = (id) => elId(id).defaultValue;
+    if (S.modo === 'choque') p.set('energia', v('sl-energia'));
+    else {
+        [['sl-nivel', 'temperatura'], ['sl-cat', 'catalizador'], ['sl-na', 'a'], ['sl-nb', 'b']].forEach(([id, k]) => {
+            if (!elId(id).closest('[hidden]') && v(id) !== ini(id)) p.set(k, v(id));
+        });
+        if (S.modo === 'comparar') { p.set('izquierda', v('sl-izq')); p.set('derecha', v('sl-der')); }
+    }
+}
+function notaClase(partes) {
+    const modo = { reaccion: 'el modo Reacción', comparar: 'el modo Comparación', choque: 'el modo Choque' }[S.modo];
+    partes.push(i18n.t(modo) + (S.modo === 'comparar' ? ' (' + i18n.t({ catalyst: 'Catalizador', energy: 'Temperatura', count: 'Concentración', shape: 'Forma' }[S.cmp]).toLowerCase() + ')' : ''));
+
 }

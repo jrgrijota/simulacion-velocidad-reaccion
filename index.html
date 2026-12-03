@@ -83,7 +83,7 @@
         </div>
     </header>
 
-    <!-- ── FILA DE CONTEXTO: frase guía (izquierda) · variable que se compara (centrada bajo los modos) · pausa y reinicio (derecha) ── -->
+    <!-- ── FILA DE CONTEXTO: frase guía (izquierda) · variable que se compara (centrada bajo los modos) · pausa, ritmo, enlace y reinicio (derecha) ── -->
     <div class="barra-sus">
         <p id="frase" class="sus-info"></p>
         <div class="carril cmpvar only-comparar" role="radiogroup" aria-label="Variable que se compara">
@@ -92,9 +92,10 @@
             <button type="button" class="carril-btn" data-cmp="count" role="radio" aria-checked="false">Concentración</button>
             <button type="button" class="carril-btn" data-cmp="shape" role="radio" aria-checked="false">Forma</button>
         </div>
-        <div class="acciones-sim only-sim">
-            <button id="btn-pausa" type="button" class="boton-suelto">❚❚ Pausar</button>
-            <button id="btn-reiniciar" type="button" class="boton-suelto">↺ Reiniciar</button>
+        <div class="acciones-sim">
+            <div id="transporte" class="transporte-hueco"></div>
+            <button id="btn-enlace" type="button" class="boton-suelto" aria-expanded="false" title="Copia un enlace que abre la simulación tal como está ahora"><span aria-hidden="true">🔗</span><span class="solo-ancho"> Enlace para clase</span><span class="sr-only solo-movil">Enlace para clase</span></button>
+            <button id="btn-reiniciar" type="button" class="boton-suelto only-sim">↺ Reiniciar</button>
         </div>
     </div>
 
@@ -147,7 +148,7 @@
             <li data-i18n="vr-cat"><strong>Catalizador (K):</strong> sujeta una A y una B ya bien orientadas y les ofrece un camino con <strong>menos energía de activación</strong>. Sale intacto y puede volver a actuar.</li>
             <li data-i18n="vr-gas"><strong>El color del balón:</strong> A y B son gases invisibles; C es un gas de color. El balón se tiñe según la cantidad de C que hay, no según la temperatura.</li>
         </ul>
-        <p class="nota" data-i18n="vr-nota">El cronómetro marca segundos reales: la simulación da 60 pasos por segundo, también en equipos lentos. El modelo de moléculas es una ampliación imaginada de lo que pasa dentro del balón.</p>
+        <p class="nota" data-i18n="vr-nota">El cronómetro marca segundos de la simulación: a ritmo 1 son segundos reales (60 pasos por segundo, también en equipos lentos) y a cámara lenta van más despacio. El modelo de moléculas es una ampliación imaginada de lo que pasa dentro del balón.</p>
     </div>
 
     <!-- ── RETOS Y ÁLBUM (ocultos por defecto) ──────────────────── -->

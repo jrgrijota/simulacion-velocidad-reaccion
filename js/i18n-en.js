@@ -171,7 +171,7 @@ window.I18N_EN = {
   "vr-forma": "<strong>Shape of the molecules</strong> (in all three modes): the more reactive sides a molecule offers, the easier it is for it to collide correctly oriented. Spherical ones react on any side; simple ones, at either of their two ends; complex ones have a single reactive site, hidden among other atoms.",
   "vr-cat": "<strong>Catalyst (K):</strong> holds one A and one B already correctly oriented and offers them a pathway with a <strong>lower activation energy</strong>. It comes out unchanged and can act again.",
   "vr-gas": "<strong>The colour of the flask:</strong> A and B are invisible gases; C is a coloured gas. The flask is tinted according to the amount of C present, not according to the temperature.",
-  "vr-nota": "The stopwatch shows real seconds: the simulation runs 60 steps per second, even on slow computers. The molecule model is an imagined enlargement of what happens inside the flask.",
+  "vr-nota": "The stopwatch shows simulation seconds: at speed 1 they are real seconds (60 steps per second, even on slow computers) and in slow motion they go slower. The molecule model is an imagined enlargement of what happens inside the flask.",
 
   // Retos y álbum de sellos
   "Álbum de sellos": "Stamp album",
@@ -304,5 +304,22 @@ window.I18N_EN = {
   "Solo cambia la temperatura.": "Only the temperature changes.",
   "Solo cambia la concentración: más o menos moléculas en el mismo balón.": "Only the concentration changes: more or fewer molecules in the same flask.",
   "Solo cambia la forma de las moléculas.": "Only the shape of the molecules changes.",
-  "Solo reaccionan los choques con energía suficiente (más que Eₐ) y con los sitios reactivos de frente.": "Only collisions with enough energy (more than Eₐ) and with the reactive sites meeting head-on react."
+  "Solo reaccionan los choques con energía suficiente (más que Eₐ) y con los sitios reactivos de frente.": "Only collisions with enough energy (more than Eₐ) and with the reactive sites meeting head-on react.",
+  // Transporte, enlace para clase y teclado (v1.3)
+  "Enlace para clase": "Class link",
+  "Copia un enlace que abre la simulación tal como está ahora": "Copies a link that opens the simulation just as it is now",
+  "Empezar": "Start",
+  "el modo Reacción": "Reaction mode",
+  "el modo Comparación": "Comparison mode",
+  "el modo Choque": "Collision mode",
+  "Molécula A": "Molecule A",
+  "Molécula B": "Molecule B",
+  "Molécula A elegida": "Molecule A selected",
+  "Molécula B elegida": "Molecule B selected",
+  "{m} girada a {g} grados": "{m} turned to {g} degrees",
+  "Choque de dos moléculas. Flechas arriba y abajo: elegir la molécula; izquierda y derecha: girarla; Intro: lanzar.": "Collision of two molecules. Up and down arrows: choose the molecule; left and right: turn it; Enter: launch.",
+  "Simulación de la velocidad de reacción: moléculas, gráfica y panel de estado.": "Reaction rate simulation: molecules, graph and status panel.",
+  "Flechas ↑ ↓: en el lienzo de Choque, elegir la molécula A o B": "Arrows ↑ ↓: on the Collision canvas, choose molecule A or B",
+  "Flechas ← →: girar la molécula elegida (Mayús: más fino)": "Arrows ← →: turn the chosen molecule (Shift: finer)",
+  "Intro: lanzar, con el lienzo de Choque enfocado": "Enter: launch, with the Collision canvas focused"
 };

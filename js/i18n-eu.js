@@ -171,7 +171,7 @@ window.I18N_EU = {
   "vr-forma": "<strong>Molekulen forma</strong> (hiru moduetan): zenbat eta alde erreaktibo gehiago eskaini molekulak, orduan eta errazagoa da ondo orientatuta talka egitea. Esferikoek edozein aldetatik erreakzionatzen dute; sinpleek, bi muturretako edozeinetatik; konplexuetan gune erreaktibo bakarra dago, beste atomo batzuen artean ezkutatuta.",
   "vr-cat": "<strong>Katalizatzailea (K):</strong> A bat eta B bat ondo orientatuta eusten ditu eta <strong>aktibazio-energia txikiagoko</strong> bide bat eskaintzen die. Aldatu gabe ateratzen da eta berriz jardun dezake.",
   "vr-gas": "<strong>Matrazearen kolorea:</strong> A eta B gas ikusezinak dira; C kolorezko gas bat da. Matrazea dagoen C kantitatearen arabera koloreztatzen da, ez tenperaturaren arabera.",
-  "vr-nota": "Kronometroak benetako segundoak markatzen ditu: simulazioak 60 urrats ematen ditu segundoko, baita ekipo motelekin ere. Molekulen eredua matrazearen barruan gertatzen denaren handitze irudikatu bat da.",
+  "vr-nota": "Kronometroak simulazioaren segundoak markatzen ditu: 1 erritmoan benetako segundoak dira (60 urrats segundoko, baita ekipo motelekin ere) eta kamera geldoan mantsoago doaz. Molekulen eredua matrazearen barruan gertatzen denaren handitze irudikatu bat da.",
 
   // Retos y álbum de sellos
   "Álbum de sellos": "Zigilu-albuma",
@@ -304,5 +304,22 @@ window.I18N_EU = {
   "Solo cambia la temperatura.": "Tenperatura bakarrik aldatzen da.",
   "Solo cambia la concentración: más o menos moléculas en el mismo balón.": "Kontzentrazioa bakarrik aldatzen da: molekula gehiago edo gutxiago matraze berean.",
   "Solo cambia la forma de las moléculas.": "Molekulen forma bakarrik aldatzen da.",
-  "Solo reaccionan los choques con energía suficiente (más que Eₐ) y con los sitios reactivos de frente.": "Energia nahikoa (Eₐ baino gehiago) eta gune erreaktiboak aurrez aurre dituzten talkek bakarrik erreakzionatzen dute."
+  "Solo reaccionan los choques con energía suficiente (más que Eₐ) y con los sitios reactivos de frente.": "Energia nahikoa (Eₐ baino gehiago) eta gune erreaktiboak aurrez aurre dituzten talkek bakarrik erreakzionatzen dute.",
+  // Transporte, enlace para clase y teclado (v1.3)
+  "Enlace para clase": "Klaserako esteka",
+  "Copia un enlace que abre la simulación tal como está ahora": "Simulazioa orain dagoen bezala irekitzen duen esteka kopiatzen du",
+  "Empezar": "Hasi",
+  "el modo Reacción": "Erreakzio modua",
+  "el modo Comparación": "Konparazio modua",
+  "el modo Choque": "Talka modua",
+  "Molécula A": "A molekula",
+  "Molécula B": "B molekula",
+  "Molécula A elegida": "A molekula hautatuta",
+  "Molécula B elegida": "B molekula hautatuta",
+  "{m} girada a {g} grados": "{m}: {g} gradu",
+  "Choque de dos moléculas. Flechas arriba y abajo: elegir la molécula; izquierda y derecha: girarla; Intro: lanzar.": "Bi molekulen talka. Gora eta behera gezidunak: molekula hautatu; ezkerra eta eskuina: biratu; Sartu: jaurti.",
+  "Simulación de la velocidad de reacción: moléculas, gráfica y panel de estado.": "Erreakzio-abiaduraren simulazioa: molekulak, grafikoa eta egoera-panela.",
+  "Flechas ↑ ↓: en el lienzo de Choque, elegir la molécula A o B": "Gezi ↑ ↓: Talka oihalean, A edo B molekula hautatu",
+  "Flechas ← →: girar la molécula elegida (Mayús: más fino)": "Gezi ← →: hautatutako molekula biratu (Maius: finago)",
+  "Intro: lanzar, con el lienzo de Choque enfocado": "Sartu: jaurti, Talka oihala fokuan dagoenean"
 };
