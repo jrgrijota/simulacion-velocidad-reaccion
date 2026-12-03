@@ -419,16 +419,16 @@ function dibujarModelo(cx, cy, r, mundo, texto, zoom, fsR, extra) {
             if (m.tipo !== t) return;
             if (t === 'K') {
                 const sp = spriteMol(t, ESC_MOL, k, !!m.slotA, !!m.slotB);
-                ctx.setTransform(base); ctx.translate(m.x, m.y); ctx.rotate(m.angulo);
+                ctx.setTransform(base); ctx.translate(m.x + m.vx * S.fr, m.y + m.vy * S.fr); ctx.rotate(m.angulo);
                 ctx.drawImage(sp.cv, -sp.R, -sp.R, 2 * sp.R, 2 * sp.R);
             } else {      // A, B y C: el sprite ya viene girado (64 pasos de 5,6°), sin rotar en cada fotograma
                 const ia = Math.round(((m.angulo % TAU + TAU) % TAU) / TAU * NANG) % NANG, sp = spriteMol(t, ESC_MOL, k, false, false, ia);
-                ctx.setTransform(base); ctx.translate(m.x, m.y);
+                ctx.setTransform(base); ctx.translate(m.x + m.vx * S.fr, m.y + m.vy * S.fr);
                 ctx.drawImage(sp.cv, -sp.R, -sp.R, 2 * sp.R, 2 * sp.R);
             }
         }));
         ctx.setTransform(base);
-        ['A', 'B', 'C', 'K'].forEach(t => mundo.mol.forEach(m => { if (m.tipo === t) letraMol(t, m.x, m.y, ESC_MOL); }));
+        ['A', 'B', 'C', 'K'].forEach(t => mundo.mol.forEach(m => { if (m.tipo === t) letraMol(t, m.x + m.vx * S.fr, m.y + m.vy * S.fr, ESC_MOL); }));
         FORMA_DIBUJO = 'media';
     }
     if (extra && extra.dibujar) extra.dibujar();

@@ -83,7 +83,7 @@
         </div>
     </header>
 
-    <!-- ── FILA DE CONTEXTO: frase guía (izquierda) · variable que se compara (centrada bajo los modos) · pausa y reinicio (derecha) ── -->
+    <!-- ── FILA DE CONTEXTO: frase guía (izquierda) · variable que se compara (centrada bajo los modos) · pausa, ritmo, enlace y reinicio (derecha) ── -->
     <div class="barra-sus">
         <p id="frase" class="sus-info"></p>
         <div class="carril cmpvar only-comparar" role="radiogroup" aria-label="Variable que se compara">
@@ -92,9 +92,10 @@
             <button type="button" class="carril-btn" data-cmp="count" role="radio" aria-checked="false">Concentración</button>
             <button type="button" class="carril-btn" data-cmp="shape" role="radio" aria-checked="false">Forma</button>
         </div>
-        <div class="acciones-sim only-sim">
-            <button id="btn-pausa" type="button" class="boton-suelto">❚❚ Pausar</button>
-            <button id="btn-reiniciar" type="button" class="boton-suelto">↺ Reiniciar</button>
+        <div class="acciones-sim">
+            <div id="transporte" class="transporte-hueco"></div>
+            <button id="btn-enlace" type="button" class="boton-suelto" aria-expanded="false" title="Copia un enlace que abre la simulación tal como está ahora"><span aria-hidden="true">🔗</span><span class="solo-ancho"> Enlace para clase</span><span class="sr-only solo-movil">Enlace para clase</span></button>
+            <button id="btn-reiniciar" type="button" class="boton-suelto only-sim">↺ Reiniciar</button>
         </div>
     </div>
 

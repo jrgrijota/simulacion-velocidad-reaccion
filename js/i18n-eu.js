@@ -304,5 +304,22 @@ window.I18N_EU = {
   "Solo cambia la temperatura.": "Tenperatura bakarrik aldatzen da.",
   "Solo cambia la concentración: más o menos moléculas en el mismo balón.": "Kontzentrazioa bakarrik aldatzen da: molekula gehiago edo gutxiago matraze berean.",
   "Solo cambia la forma de las moléculas.": "Molekulen forma bakarrik aldatzen da.",
-  "Solo reaccionan los choques con energía suficiente (más que Eₐ) y con los sitios reactivos de frente.": "Energia nahikoa (Eₐ baino gehiago) eta gune erreaktiboak aurrez aurre dituzten talkek bakarrik erreakzionatzen dute."
+  "Solo reaccionan los choques con energía suficiente (más que Eₐ) y con los sitios reactivos de frente.": "Energia nahikoa (Eₐ baino gehiago) eta gune erreaktiboak aurrez aurre dituzten talkek bakarrik erreakzionatzen dute.",
+  // Transporte, enlace para clase y teclado (v1.3)
+  "Enlace para clase": "Klaserako esteka",
+  "Copia un enlace que abre la simulación tal como está ahora": "Simulazioa orain dagoen bezala irekitzen duen esteka kopiatzen du",
+  "Empezar": "Hasi",
+  "el modo Reacción": "Erreakzio modua",
+  "el modo Comparación": "Konparazio modua",
+  "el modo Choque": "Talka modua",
+  "Molécula A": "A molekula",
+  "Molécula B": "B molekula",
+  "Molécula A elegida": "A molekula hautatuta",
+  "Molécula B elegida": "B molekula hautatuta",
+  "{m} girada a {g} grados": "{m}: {g} gradu",
+  "Choque de dos moléculas. Flechas arriba y abajo: elegir la molécula; izquierda y derecha: girarla; Intro: lanzar.": "Bi molekulen talka. Gora eta behera gezidunak: molekula hautatu; ezkerra eta eskuina: biratu; Sartu: jaurti.",
+  "Simulación de la velocidad de reacción: moléculas, gráfica y panel de estado.": "Erreakzio-abiaduraren simulazioa: molekulak, grafikoa eta egoera-panela.",
+  "Flechas ↑ ↓: en el lienzo de Choque, elegir la molécula A o B": "Gezi ↑ ↓: Talka oihalean, A edo B molekula hautatu",
+  "Flechas ← →: girar la molécula elegida (Mayús: más fino)": "Gezi ← →: hautatutako molekula biratu (Maius: finago)",
+  "Intro: lanzar, con el lienzo de Choque enfocado": "Sartu: jaurti, Talka oihala fokuan dagoenean"
 };

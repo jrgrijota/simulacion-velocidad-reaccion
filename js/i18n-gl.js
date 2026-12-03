@@ -304,5 +304,22 @@ window.I18N_GL = {
   "Solo cambia la temperatura.": "Só cambia a temperatura.",
   "Solo cambia la concentración: más o menos moléculas en el mismo balón.": "Só cambia a concentración: máis ou menos moléculas no mesmo matraz.",
   "Solo cambia la forma de las moléculas.": "Só cambia a forma das moléculas.",
-  "Solo reaccionan los choques con energía suficiente (más que Eₐ) y con los sitios reactivos de frente.": "Só reaccionan os choques con enerxía suficiente (máis ca Eₐ) e cos sitios reactivos de fronte."
+  "Solo reaccionan los choques con energía suficiente (más que Eₐ) y con los sitios reactivos de frente.": "Só reaccionan os choques con enerxía suficiente (máis ca Eₐ) e cos sitios reactivos de fronte.",
+  // Transporte, enlace para clase y teclado (v1.3)
+  "Enlace para clase": "Ligazón para a clase",
+  "Copia un enlace que abre la simulación tal como está ahora": "Copia unha ligazón que abre a simulación tal como está agora",
+  "Empezar": "Comezar",
+  "el modo Reacción": "o modo Reacción",
+  "el modo Comparación": "o modo Comparación",
+  "el modo Choque": "o modo Choque",
+  "Molécula A": "Molécula A",
+  "Molécula B": "Molécula B",
+  "Molécula A elegida": "Molécula A escollida",
+  "Molécula B elegida": "Molécula B escollida",
+  "{m} girada a {g} grados": "{m} xirada a {g} graos",
+  "Choque de dos moléculas. Flechas arriba y abajo: elegir la molécula; izquierda y derecha: girarla; Intro: lanzar.": "Choque de dúas moléculas. Frechas arriba e abaixo: escoller a molécula; esquerda e dereita: xirala; Intro: lanzar.",
+  "Simulación de la velocidad de reacción: moléculas, gráfica y panel de estado.": "Simulación da velocidade de reacción: moléculas, gráfica e panel de estado.",
+  "Flechas ↑ ↓: en el lienzo de Choque, elegir la molécula A o B": "Frechas ↑ ↓: no lenzo de Choque, escoller a molécula A ou B",
+  "Flechas ← →: girar la molécula elegida (Mayús: más fino)": "Frechas ← →: xirar a molécula escollida (Maiús: máis fino)",
+  "Intro: lanzar, con el lienzo de Choque enfocado": "Intro: lanzar, co lenzo de Choque enfocado"
 };

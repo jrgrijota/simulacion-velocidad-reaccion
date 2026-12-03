@@ -97,7 +97,8 @@ class Choque {
             forma(`M${CH_REPOSO} 0 H${eb}`, { s: CF.B, sw: 4, lc: 'round', dash: [2, 9], op: .75 });
         }
         if (c.fase === 'listo') {
-            [c.A, c.B].forEach(m => forma(E(m.x, m.y, 74, 74), { s: THEME.accent, sw: 2, dash: [6, 7], op: c.arrastre === m ? .8 : .35 }));
+            [c.A, c.B].forEach(m => forma(E(m.x, m.y, 74, 74), { s: THEME.accent, sw: 2, dash: [6, 7], op: c.arrastre === m || c.selTec === m ? .8 : .35 }));
+            if (c.selTec) forma(E(c.selTec.x, c.selTec.y, 80, 80), { s: THEME.accent, sw: 4, op: .9 });   // molécula elegida con el teclado
             if (!c.girado && S.forma !== 'sencilla') {                 // pista hasta el primer giro: flecha curva y «arrastra para girar»
                 const op = .55 + .45 * Math.sin(millis() / 330);
                 [c.A, c.B].forEach((m, i) => {   // arco por el lado de dentro, para que no lo corte el círculo
@@ -114,14 +115,15 @@ class Choque {
     dibujar() {
         const c = this;
         if (c.fase === 'listo' || c.fase === 'vuelo') {
-            molAB(c.A.x, c.A.y, c.A.ang, 'A', CH_ESC); molAB(c.B.x, c.B.y, c.B.ang, 'B', CH_ESC);
+            const f = c.fase === 'vuelo' ? S.fr : 0;    // a cámara lenta, entre dos pasos se dibujan donde van a estar
+            molAB(c.A.x + c.A.vx * f, c.A.y, c.A.ang, 'A', CH_ESC); molAB(c.B.x + c.B.vx * f, c.B.y, c.B.ang, 'B', CH_ESC);
         } else if (c.eficaz) {
             const f = Math.min(1, c.t / 14);
             forma(E(c.cx, c.cy, 82, 82), { s: CF.cam, sw: 2.4, dash: [6, 5], op: .9 * f });
             chispaD(c.cx + 82 * .8 + 8, c.cy - 82 * .8 - 4, 6 * f + 1); chispaD(c.cx - 82 * .85 - 7, c.cy + 82 * .7 + 4, 5 * f + 1);
             molC(c.cx, c.cy, c.angC, CH_ESC * (.4 + .6 * f));
         } else {
-            molAB(c.A.x, c.A.y, c.A.ang, 'A', CH_ESC); molAB(c.B.x, c.B.y, c.B.ang, 'B', CH_ESC);
+            molAB(c.A.x + c.A.vx * S.fr, c.A.y, c.A.ang, 'A', CH_ESC); molAB(c.B.x + c.B.vx * S.fr, c.B.y, c.B.ang, 'B', CH_ESC);
             c.chispas.forEach(f => { const a0 = drawingContext.globalAlpha; drawingContext.globalAlpha = a0 * Math.min(1, f.vida / 25); CC(f.x, f.y, 3 + f.vida / 9, { f: f.t === 'A' ? CF.A : CF.B, s: tinta(), sw: 1.5 }); drawingContext.globalAlpha = a0; });
         }
     }

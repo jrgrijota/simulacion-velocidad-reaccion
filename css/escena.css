@@ -105,10 +105,34 @@ body .barra-sus #frase:empty { display: none; }
 body.modo-reaccion .barra-sus, body.modo-choque .barra-sus { display: none; }
 #escena .acciones-sim.en-lienzo { position: absolute; display: flex; gap: calc(var(--u) * 14); }
 #escena .acciones-sim.en-lienzo .boton-suelto { flex: 1; justify-content: center; height: calc(var(--u) * 40); font-size: calc(var(--u) * var(--l16)); padding: 0 calc(var(--u) * 16); white-space: nowrap; }
-body.modo-choque #escena .acciones-sim { display: none; }
+/* Dentro de la escena los botones se escalan con ella (var(--u)), como el resto de mandos del lienzo */
+#escena .acciones-sim.en-lienzo { justify-content: center; align-items: center; gap: calc(var(--u) * 8); }
+#escena .acciones-sim.en-lienzo .boton-suelto { flex: none; padding: 0 calc(var(--u) * 14); }
+#escena .acciones-sim.en-lienzo .transporte { gap: calc(var(--u) * 6); }
+#escena .acciones-sim.en-lienzo .transporte .boton-paso, #escena .acciones-sim.en-lienzo #btn-enlace { width: calc(var(--u) * 40); min-width: 0; padding: 0; }
+#escena .acciones-sim.en-lienzo .transporte .boton-play { min-width: calc(var(--u) * 40); padding: 0; }
+@media (min-width: 761px) { #escena .acciones-sim.en-lienzo .transporte .boton-play { min-width: calc(var(--u) * 96); padding: 0 calc(var(--u) * 12); gap: calc(var(--u) * 6); } }
+#escena .acciones-sim.en-lienzo .transporte .carril.ritmo { margin: 0; height: calc(var(--u) * 40); padding: calc(var(--u) * 3); }
+#escena .acciones-sim.en-lienzo .transporte .carril.ritmo .carril-btn { min-width: calc(var(--u) * 34); height: calc(var(--u) * 32); padding: 0 calc(var(--u) * 6); font-size: calc(var(--u) * var(--l16)); }
+/* El enlace va solo con su icono; el nombre lo lee el lector de pantalla */
+#escena .acciones-sim.en-lienzo #btn-enlace .solo-ancho { display: none; }
+#escena .acciones-sim.en-lienzo #btn-enlace .solo-movil { display: inline; }
+/* Comparación (escritorio): poco sitio entre los dos mandos; el botón de reproducir va sin texto */
+body.modo-comparar #escena .acciones-sim.en-lienzo .transporte .boton-play { min-width: calc(var(--u) * 40); width: calc(var(--u) * 40); padding: 0; }
+body.modo-comparar #escena .acciones-sim.en-lienzo .transporte .boton-play .txt-l { display: none; }
 
 /* Comparación (escritorio): la franja de contexto desaparece; selector y botones van dentro de la escena */
 @media (min-width: 761px) { body.modo-comparar .barra-sus { display: none; } }
+/* Móvil, Choque: la franja de contexto vuelve a verse para llevar los botones de reproducción (la frase ya está en el panel) */
+@media (max-width: 760px) {
+    body.modo-choque .barra-sus { display: grid; }
+    body.modo-choque .barra-sus #frase { display: none; }
+    body.modo-choque .barra-sus .acciones-sim { grid-row: 1; }
+    body.modo-choque .barra-sus { min-height: 0; }
+    body .barra-sus .acciones-sim { justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+    body .barra-sus .acciones-sim .boton-suelto { flex: none; white-space: nowrap; }
+    body .barra-sus .acciones-sim #btn-enlace { width: 40px; padding: 0; }
+}
 #escena .cmpvar.en-lienzo { position: absolute; transform: translateX(-50%); height: calc(var(--u) * 44); padding: calc(var(--u) * 3); gap: calc(var(--u) * 2); }
 #escena .cmpvar.en-lienzo .carril-btn { height: calc(var(--u) * 36); padding: 0 calc(var(--u) * 20); font-size: calc(var(--u) * var(--l16-5)); }
 body:not(.modo-comparar) #escena .cmpvar { display: none; }
@@ -141,4 +165,13 @@ html[lang="eu"] .mandos-fila, html[lang="eu"] #mandos-comun.compacto { --col-nom
 html[lang="eu"] #mandos-izq, html[lang="eu"] #mandos-der { --col-nom: calc(var(--u) * 152); }
 @media (max-width: 760px) {
     html[lang="eu"] #mandos-izq, html[lang="eu"] #mandos-der { --col-nom: calc(var(--u) * 140); }
+}
+body.modo-comparar #escena .acciones-sim.en-lienzo { gap: calc(var(--u) * 4); }
+body.modo-comparar #escena .acciones-sim.en-lienzo .transporte { gap: calc(var(--u) * 4); }
+body.modo-comparar #escena .acciones-sim.en-lienzo .transporte .carril.ritmo .carril-btn { min-width: calc(var(--u) * 30); }
+body.modo-comparar #escena .acciones-sim.en-lienzo #btn-reiniciar { padding: 0 calc(var(--u) * 10); }
+@media (max-width: 760px) {
+    #escena .acciones-sim.en-lienzo, #escena .acciones-sim.en-lienzo .transporte { gap: calc(var(--u) * 4); }
+    #escena .acciones-sim.en-lienzo #btn-reiniciar { padding: 0 calc(var(--u) * 8); }
+    #escena .acciones-sim.en-lienzo .transporte .carril.ritmo .carril-btn { min-width: calc(var(--u) * 30); }
 }
