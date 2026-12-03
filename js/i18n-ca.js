@@ -171,7 +171,7 @@ window.I18N_CA = {
   "vr-forma": "<strong>Forma de les molècules</strong> (en els tres modes): com més costats reactius ofereix la molècula, més fàcil és que xoqui ben orientada. Les esfèriques reaccionen per qualsevol costat; les simples, per qualsevol dels seus dos extrems; en les complexes hi ha un sol lloc reactiu, amagat entre altres àtoms.",
   "vr-cat": "<strong>Catalitzador (K):</strong> subjecta una A i una B ja ben orientades i els ofereix un camí amb <strong>menys energia d'activació</strong>. Surt intacte i pot tornar a actuar.",
   "vr-gas": "<strong>El color del matràs:</strong> A i B són gasos invisibles; C és un gas de color. El matràs es tenyeix segons la quantitat de C que hi ha, no segons la temperatura.",
-  "vr-nota": "El cronòmetre marca segons reals: la simulació fa 60 passos per segon, també en equips lents. El model de molècules és una ampliació imaginada del que passa dins del matràs.",
+  "vr-nota": "El cronòmetre marca segons de la simulació: a ritme 1 són segons reals (60 passos per segon, també en equips lents) i a càmera lenta van més a poc a poc. El model de molècules és una ampliació imaginada del que passa dins del matràs.",
 
   // Retos y álbum de sellos
   "Álbum de sellos": "Àlbum de segells",

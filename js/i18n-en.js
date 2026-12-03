@@ -171,7 +171,7 @@ window.I18N_EN = {
   "vr-forma": "<strong>Shape of the molecules</strong> (in all three modes): the more reactive sides a molecule offers, the easier it is for it to collide correctly oriented. Spherical ones react on any side; simple ones, at either of their two ends; complex ones have a single reactive site, hidden among other atoms.",
   "vr-cat": "<strong>Catalyst (K):</strong> holds one A and one B already correctly oriented and offers them a pathway with a <strong>lower activation energy</strong>. It comes out unchanged and can act again.",
   "vr-gas": "<strong>The colour of the flask:</strong> A and B are invisible gases; C is a coloured gas. The flask is tinted according to the amount of C present, not according to the temperature.",
-  "vr-nota": "The stopwatch shows real seconds: the simulation runs 60 steps per second, even on slow computers. The molecule model is an imagined enlargement of what happens inside the flask.",
+  "vr-nota": "The stopwatch shows simulation seconds: at speed 1 they are real seconds (60 steps per second, even on slow computers) and in slow motion they go slower. The molecule model is an imagined enlargement of what happens inside the flask.",
 
   // Retos y álbum de sellos
   "Álbum de sellos": "Stamp album",

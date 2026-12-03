@@ -171,7 +171,7 @@ window.I18N_GL = {
   "vr-forma": "<strong>Forma das moléculas</strong> (nos tres modos): cantos máis lados reactivos ofrece a molécula, máis doado é que choque ben orientada. As esféricas reaccionan por calquera lado; as simples, por calquera dos seus dous extremos; nas complexas hai un só sitio reactivo, agochado entre outros átomos.",
   "vr-cat": "<strong>Catalizador (K):</strong> suxeita unha A e unha B xa ben orientadas e ofrécelles un camiño con <strong>menos enerxía de activación</strong>. Sae intacto e pode volver actuar.",
   "vr-gas": "<strong>A cor do matraz:</strong> A e B son gases invisibles; C é un gas de cor. O matraz tínguese segundo a cantidade de C que hai, non segundo a temperatura.",
-  "vr-nota": "O cronómetro marca segundos reais: a simulación dá 60 pasos por segundo, tamén en equipos lentos. O modelo de moléculas é unha ampliación imaxinada do que pasa dentro do matraz.",
+  "vr-nota": "O cronómetro marca segundos da simulación: a ritmo 1 son segundos reais (60 pasos por segundo, tamén en equipos lentos) e a cámara lenta van máis amodo. O modelo de moléculas é unha ampliación imaxinada do que pasa dentro do matraz.",
 
   // Retos y álbum de sellos
   "Álbum de sellos": "Álbum de selos",

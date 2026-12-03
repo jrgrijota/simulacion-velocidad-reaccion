@@ -171,7 +171,7 @@ window.I18N_EU = {
   "vr-forma": "<strong>Molekulen forma</strong> (hiru moduetan): zenbat eta alde erreaktibo gehiago eskaini molekulak, orduan eta errazagoa da ondo orientatuta talka egitea. Esferikoek edozein aldetatik erreakzionatzen dute; sinpleek, bi muturretako edozeinetatik; konplexuetan gune erreaktibo bakarra dago, beste atomo batzuen artean ezkutatuta.",
   "vr-cat": "<strong>Katalizatzailea (K):</strong> A bat eta B bat ondo orientatuta eusten ditu eta <strong>aktibazio-energia txikiagoko</strong> bide bat eskaintzen die. Aldatu gabe ateratzen da eta berriz jardun dezake.",
   "vr-gas": "<strong>Matrazearen kolorea:</strong> A eta B gas ikusezinak dira; C kolorezko gas bat da. Matrazea dagoen C kantitatearen arabera koloreztatzen da, ez tenperaturaren arabera.",
-  "vr-nota": "Kronometroak benetako segundoak markatzen ditu: simulazioak 60 urrats ematen ditu segundoko, baita ekipo motelekin ere. Molekulen eredua matrazearen barruan gertatzen denaren handitze irudikatu bat da.",
+  "vr-nota": "Kronometroak simulazioaren segundoak markatzen ditu: 1 erritmoan benetako segundoak dira (60 urrats segundoko, baita ekipo motelekin ere) eta kamera geldoan mantsoago doaz. Molekulen eredua matrazearen barruan gertatzen denaren handitze irudikatu bat da.",
 
   // Retos y álbum de sellos
   "Álbum de sellos": "Zigilu-albuma",
