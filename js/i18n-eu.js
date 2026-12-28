@@ -1,6 +1,11 @@
 // Euskarazko itzulpenak (?lang=eu). Gakoa: gaztelaniazko testua HTMLan edo
 // i18n.t() deietan agertzen den bezala; balioa: euskarazko testua.
 window.I18N_EU = {
+  // Pestañas del móvil girado
+  "Experimento": "Esperimentua",
+  "Explicación": "Azalpena",
+  "Gráfica": "Grafikoa",
+  "Qué se ve": "Zer ikusten da",
   // Cabecera y título
   'Simulación: Velocidad de reacción': 'Simulazioa: Erreakzio-abiadura',
   'Velocidad de reacción': 'Erreakzio-abiadura',
