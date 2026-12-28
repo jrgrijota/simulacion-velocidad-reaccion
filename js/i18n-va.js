@@ -2,6 +2,9 @@
 // Partix del català (i18n-ca.js) adaptat al valencià; per a afegir textos, editeu este fitxer directament.
 window.I18N_VA = {
   // Pestañas del móvil girado
+  "Matraces": "Matrassos",
+  "Modelos": "Models",
+  "Mandos": "Controls",
   "Experimento": "Experiment",
   "Explicación": "Explicació",
   "Gráfica": "Gràfica",

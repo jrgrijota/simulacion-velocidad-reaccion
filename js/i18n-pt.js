@@ -2,6 +2,9 @@
 // Para acrescentar textos, edite este arquivo diretamente: a chave é o texto em espanhol.
 window.I18N_PT = {
   // Pestañas del móvil girado
+  "Matraces": "Balões",
+  "Modelos": "Modelos",
+  "Mandos": "Controles",
   "Experimento": "Experimento",
   "Explicación": "Explicação",
   "Gráfica": "Gráfico",
