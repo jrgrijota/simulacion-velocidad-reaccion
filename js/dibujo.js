@@ -336,7 +336,10 @@ function puestoBase(o) {
     if (!sinLeyenda) {
         const lx = 16, ly = 22;   // fs 11 → 15 en pantalla: no llega al rótulo de la temperatura
         RR(lx, ly, 14, 14, 3.5, { f: '#fff', fo: .12, s: THEME.textDim, sw: 1.4 });
-        TS(lx + 22, ly + 12, i18n.t('A y B: gases invisibles'), { fs: 11, c: THEME.textDim });
+        // que no llegue al rótulo de la temperatura (con la letra agrandada podía montarse): si no cabe, se encoge lo justo
+        const tAB = i18n.t('A y B: gases invisibles'); let fAB = 11;
+        while (fAB > 10.2 && lx + 22 + ancho(tAB, { fs: fAB, sys: true }) > TX - 62 - 8) fAB -= 0.1;
+        TS(lx + 22, ly + 12, tAB, { fs: fAB, c: THEME.textDim });
         RR(lx, ly + 24, 14, 14, 3.5, { f: CF.gasC, fo: .75, s: ink, sw: 1.4 });
         // si no cabe antes del rótulo de la temperatura, el paréntesis baja a otra línea
         const tC = i18n.t('C: gas de color (sí se ve)'), iP = tC.indexOf(' (');
@@ -496,7 +499,8 @@ function panelEstado(x, y, w, h, e, m) {
         if (t === 'C') molC(ix, iy, .5, 1.1); else if (t === 'K') molK(ix, iy, -1.6, 1); else molAB(ix, iy, -.5, t, 1.1);
         T(ix + 25, iy + 8, String(n), { fs: 22, w: 600, c: THEME.text });
         const nom = { A: 'reactivo A', B: 'reactivo B', C: 'producto C', K: 'catalizador' }[t];
-        TS(ix - 14, iy + 34, i18n.t(nom), { fs: m ? 12 : 11, c: THEME.textDim });   // 11 → 15 en pantalla: así caben los cuatro
+        let fN = m ? 12 : 11; while (fN > 10.2 && ancho(i18n.t(nom), { fs: fN, sys: true }) > sp - 4) fN -= 0.1;   // que no se junten los cuatro nombres
+        TS(ix - 14, iy + 34, i18n.t(nom), { fs: fN, c: THEME.textDim });   // 11 → 15 en pantalla: así caben los cuatro
     });
     TS(px, dy + 100, e.pie, { fs: 17, c: THEME.textDim });
 }
