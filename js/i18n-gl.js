@@ -2,6 +2,9 @@
 // no HTML ou nas chamadas a i18n.t(); valor: texto en galego.
 window.I18N_GL = {
   // Pestañas del móvil girado
+  "Matraces": "Matraces",
+  "Modelos": "Modelos",
+  "Mandos": "Controis",
   "Experimento": "Experimento",
   "Explicación": "Explicación",
   "Gráfica": "Gráfica",

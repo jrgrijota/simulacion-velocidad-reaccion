@@ -2,6 +2,9 @@
 // a l'HTML o a les crides a i18n.t(); valor: text en català.
 window.I18N_CA = {
   // Pestañas del móvil girado
+  "Matraces": "Matrassos",
+  "Modelos": "Models",
+  "Mandos": "Controls",
   "Experimento": "Experiment",
   "Explicación": "Explicació",
   "Gráfica": "Gràfica",

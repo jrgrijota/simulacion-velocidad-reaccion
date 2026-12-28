@@ -52,6 +52,19 @@ function disponerReaccion(m) {
     };
 }
 function disponerComparar(m) {
+    if (typeof esApaisadoBajo === 'function' && esApaisadoBajo() && !m) {
+        // Móvil girado: las dos tarjetas del móvil, una al lado de la otra; las pestañas enseñan
+        // arriba los dos matraces juntos, abajo los dos modelos, y aparte la gráfica y los mandos
+        const lados = [0, 1].map(i => {
+            const x0 = i * 370;
+            return { tag: { x: x0 + 14, y: 14 }, puesto: { x: x0 + 55, y: 52, esc: .62, sinZoom: true, sinLeyenda: true },
+                modelo: { cx: x0 + 185, cy: 476, r: 130, txt: 'Modelo de moléculas', fs: 13.5, zoom: null },
+                barra: { x: x0 + 40, y: 292, w: 290 }, texto: { x: x0 + 185, y: 326 }, mando: { x: x0 + 14, y: 622, w: 342 } };
+        });
+        return { w: 740, h: 1104, girado: true, tarjetas: [{ x: 0, y: 0, w: 362, h: 676 }, { x: 378, y: 0, w: 362, h: 676 }], lados,
+            graf: { x: 0, y: 692, w: 740, h: 220, m: true, tit: 'Reactivo transformado (%)', filaLeyenda: true },
+            igual: { x: 0, y: 928, w: 370, h: 176 }, sello: { m: true }, mandos: { x: 14, y: 964, w: 342, compacto: true } };
+    }
     if (!m) {
         // Frente a frente: [círculo · puesto] | [puesto · círculo]; en el centro, arriba, la pregunta con el selector
         const esc = .74, PY = 122;
@@ -148,8 +161,8 @@ function colocarZoom() {
     if (!LAY || !elId('zoom-graf')) return;
     const b = elId('zoom-graf'), c = elId('zoom-cerrar'), G = LAY.graf, vista = !!G;
     if (!vista) S.zoom = false;
-    b.hidden = !vista; c.hidden = true;
-    if (!vista) return;
+    b.hidden = !vista || !!LAY.girado; c.hidden = true;
+    if (!vista || LAY.girado) return;
     const m = !!ESC_MOVIL;
     colocarSobreLienzo(b, { x: G.x + G.w - 34, y: G.y + 6, w: 28 }, CV_W, CV_H);
     b.setAttribute('aria-pressed', String(S.zoom));
@@ -596,7 +609,12 @@ function notaClase(partes) {
 // ── Móvil girado (escena-comun v1.6) ─────────────────────────────
 // Lo principal, entero y grande; lo demás, en pestañas (rectángulos en unidades del lienzo de escritorio)
 window.LETRA_APAISADO = true;
-window.VISTAS_APAISADO = () => S.modo === 'comparar' ? null : S.modo === 'choque' ? [
+window.VISTAS_APAISADO = () => S.modo === 'comparar' ? (LAY && LAY.girado ? [
+    { nombre: 'Matraces', x: 0, y: 0, w: 740, h: 344 },
+    { nombre: 'Modelos', x: 0, y: 334, w: 740, h: 342 },
+    { nombre: 'Gráfica', x: 0, y: 684, w: 740, h: 236 },
+    { nombre: 'Mandos', x: 0, y: 920, w: 370, h: 184 },
+] : null) : S.modo === 'choque' ? [
     { nombre: 'Experimento', x: 0, y: 0, w: 892, h: 696 },
     { nombre: 'Explicación', x: 892, y: 0, w: 438, h: 696 },
 ] : [
