@@ -1,6 +1,11 @@
 // Traducció de la interfície al valencià, norma de l’AVL (s’usa amb ?lang=va). Vegeu js/i18n.js.
 // Partix del català (i18n-ca.js) adaptat al valencià; per a afegir textos, editeu este fitxer directament.
 window.I18N_VA = {
+  // Pestañas del móvil girado
+  "Experimento": "Experiment",
+  "Explicación": "Explicació",
+  "Gráfica": "Gràfica",
+  "Qué se ve": "Què es veu",
   "Simulación: Velocidad de reacción": "Simulació: Velocitat de reacció",
   "Velocidad de reacción": "Velocitat de reacció",
   "Teoría de colisiones · A + B → C": "Teoria de col·lisions · A + B → C",
@@ -124,7 +129,7 @@ window.I18N_VA = {
   "Volver a la escena": "Torna a l'escena",
   "Volver a la escena (Esc)": "Torna a l'escena (Esc)",
   "Cerrar": "Tanca",
-  "Moléculas A = B": "Moléculas A = B",
+  "Moléculas A = B": "Molècules A = B",
   "Esférica": "Esfèrica",
   "Simple": "Simple",
   "Compleja": "Complexa",

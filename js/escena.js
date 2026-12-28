@@ -592,3 +592,15 @@ function notaClase(partes) {
     partes.push(i18n.t(modo) + (S.modo === 'comparar' ? ' (' + i18n.t({ catalyst: 'Catalizador', energy: 'Temperatura', count: 'Concentración', shape: 'Forma' }[S.cmp]).toLowerCase() + ')' : ''));
 
 }
+
+// ── Móvil girado (escena-comun v1.6) ─────────────────────────────
+// Lo principal, entero y grande; lo demás, en pestañas (rectángulos en unidades del lienzo de escritorio)
+window.LETRA_APAISADO = true;
+window.VISTAS_APAISADO = () => S.modo === 'comparar' ? null : S.modo === 'choque' ? [
+    { nombre: 'Experimento', x: 0, y: 0, w: 892, h: 696 },
+    { nombre: 'Explicación', x: 892, y: 0, w: 438, h: 696 },
+] : [
+    { nombre: 'Experimento', x: 0, y: 0, w: 900, h: 548 },
+    { nombre: 'Explicación', x: 898, y: 0, w: 432, h: 548 },
+    { nombre: 'Gráfica', x: 0, y: 70, w: 900, h: 292, entrar() { if (!S.zoom) ampliar(); }, salir() { if (S.zoom) ampliar(); } },
+];

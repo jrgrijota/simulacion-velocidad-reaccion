@@ -1,6 +1,11 @@
 // Traduccions al català (?lang=ca). Clau: text en castellà tal com apareix
 // a l'HTML o a les crides a i18n.t(); valor: text en català.
 window.I18N_CA = {
+  // Pestañas del móvil girado
+  "Experimento": "Experiment",
+  "Explicación": "Explicació",
+  "Gráfica": "Gràfica",
+  "Qué se ve": "Què es veu",
   // Cabecera y título
   'Simulación: Velocidad de reacción': 'Simulació: Velocitat de reacció',
   'Velocidad de reacción': 'Velocitat de reacció',
@@ -157,7 +162,7 @@ window.I18N_CA = {
   "Volver a la escena": "Torna a l'escena",
   "Volver a la escena (Esc)": "Torna a l'escena (Esc)",
   "Cerrar": "Tanca",
-  "Moléculas A = B": "Moléculas A = B",
+  "Moléculas A = B": "Molècules A = B",
   "Esférica": "Esfèrica",
   "Simple": "Simple",
   "Compleja": "Complexa",
