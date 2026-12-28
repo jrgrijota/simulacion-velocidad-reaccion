@@ -124,7 +124,7 @@ window.I18N_VA = {
   "Volver a la escena": "Torna a l'escena",
   "Volver a la escena (Esc)": "Torna a l'escena (Esc)",
   "Cerrar": "Tanca",
-  "Moléculas A = B": "Moléculas A = B",
+  "Moléculas A = B": "Molècules A = B",
   "Esférica": "Esfèrica",
   "Simple": "Simple",
   "Compleja": "Complexa",
